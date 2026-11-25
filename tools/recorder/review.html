@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review cuts</title>
+<style>
+  :root {
+    --bg: #15171a; --surface: #1f2226; --line: #2e3238; --text: #e8e6e3; --muted: #8a8f98;
+    --accent: #6cb6ff; --good: #5cc98a; --warn: #e8b34a; --bad: #ef6f6c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 15px/1.4 system-ui, sans-serif; }
+  body { display: grid; grid-template-rows: auto 1fr auto; }
+  header { display: flex; gap: 14px; align-items: center; padding: 10px 16px;
+    border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header .stat { color: var(--muted); }
+  header .stat b { color: var(--text); font-weight: 600; }
+  button, input, label { font: inherit; }
+  button { background: var(--surface); color: var(--text); border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button.primary { background: var(--accent); color: #0b1220; border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: .4; cursor: default; }
+  input[type=text] { background: var(--surface); color: var(--text); border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 8px; width: 7ch; }
+  label { color: var(--muted); display: flex; gap: 6px; align-items: center; }
+  main { display: grid; grid-template-columns: 1fr 340px; min-height: 0; }
+  #stage { display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; gap: 12px; min-height: 0; min-width: 0; }
+  #section { color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+  #word { font-size: clamp(56px, 10vw, 128px); font-weight: 600; line-height: 1.05; text-align: center; }
+  #cue { font-size: 24px; color: var(--muted); min-height: 1.4em; text-align: center; }
+  #cue b, #list .c b { color: var(--text); font-weight: 700; }
+  #wave { width: min(900px, 100%); height: 160px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #info { color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.4em; }
+  #flags { color: var(--warn); min-height: 1.4em; text-align: center; }
+  aside { border-left: 1px solid var(--line); overflow-y: auto; padding: 8px 0; }
+  aside h4 { margin: 12px 14px 4px; font-size: 12px; color: var(--muted); text-transform: uppercase;
+    letter-spacing: .06em; font-weight: 600; }
+  aside .it { display: flex; gap: 8px; padding: 2px 14px; cursor: pointer; align-items: baseline; }
+  aside .it:hover { background: var(--surface); }
+  aside .it .w { white-space: nowrap; }
+  aside .it .c { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  aside .it .d { margin-left: auto; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  aside .it.missing { color: var(--muted); opacity: .6; }
+  aside .it.missing .d::after { content: "no cut"; }
+  aside .it.flag .w::after { content: " ⚑"; color: var(--warn); }
+  aside .it.cur { background: rgba(108,182,255,.18); }
+  aside .it.rr .w { color: var(--bad); text-decoration: line-through; }
+  aside .it.rr .w::before { content: "✗ "; text-decoration: none; display: inline-block; }
+  aside .it.man .d::before { content: "◆ "; color: var(--good); }
+  #rr { color: var(--bad); min-height: 1.4em; font-weight: 600; }
+  #wave.shift { cursor: col-resize; }
+  #log { white-space: pre-wrap; font: 12px ui-monospace, monospace; color: var(--muted);
+    max-height: 7em; overflow: auto; margin: 0; width: min(900px, 100%); }
+  footer { border-top: 1px solid var(--line); padding: 8px 16px; color: var(--muted); font-size: 13px; }
+  kbd { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px;
+    font: 12px ui-monospace, monospace; color: var(--text); }
+  @media (max-width: 700px) { main { grid-template-columns: 1fr; } aside { border-left: 0; max-height: 40vh; } }
+</style>
+</head>
+<body>
+<header>
+  <strong id="session">…</strong>
+  <span class="stat">cuts <b id="nCuts">0</b>/<b id="nItems">0</b></span>
+  <span class="stat">flagged <b id="nFlags">0</b></span>
+  <span class="stat">re-record <b id="nRR">0</b></span>
+  <label><input type="checkbox" id="onlyFlag"> flagged / re-record only</label>
+  <span style="flex:1"></span>
+  <label><input type="checkbox" id="norm" checked> boost playback to −3 dB</label>
+  <label>noise <input type="text" id="noise" value="-55dB"></label>
+  <button id="splitBtn">Re-split</button>
+  <a href="/" style="color:var(--accent)">Recorder</a>
+</header>
+<main>
+  <div id="stage">
+    <div id="section"></div>
+    <div id="word">…</div>
+    <div id="cue"></div>
+    <canvas id="wave"></canvas>
+    <div id="info"></div>
+    <div id="rr"></div>
+    <div id="flags"></div>
+    <pre id="log"></pre>
+  </div>
+  <aside id="list"></aside>
+</main>
+<footer>
+  <kbd>J</kbd>/<kbd>↓</kbd> next &amp; play ·
+  <kbd>K</kbd>/<kbd>↑</kbd> previous &amp; play ·
+  <kbd>Space</kbd> replay ·
+  <kbd>F</kbd> next flagged ·
+  <kbd>X</kbd> mark for re-record (<kbd>Shift</kbd>+<kbd>X</kbd> with a note) ·
+  <kbd>Shift</kbd>+click waveform: set speech onset (re-splits) · <kbd>U</kbd> clear onset ·
+  click the waveform to play from there.
+  Lines: <span style="color:var(--good)">green</span> detected onset, white = set by hand.
+  Playback is boosted so quiet cuts are audible; the files are not changed.
+</footer>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const BOOST_TO = -3; // dBFS peak for playback
+
+let items = [];   // {name, cue, section, dir?, mtime?, flags: []}
+let view = [];    // indices into items shown in the list
+let cur = 0;      // index into view
+let ctx = null, srcNode = null, playStart = 0, playOffset = 0, playDur = 0, raf = 0;
+const cache = new Map(); // key -> {buf, peak}
+
+function cueHtml(cue) {
+  const esc = cue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return esc.replace(/\[([^\]]+)\]/g, '<b>$1</b>');
+}
+
+function parseList(text) {
+  const out = [];
+  let section = '';
+  for (const raw of text.split('\n')) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith('#')) { section = line.replace(/^#+\s*/, ''); continue; }
+    const m = line.match(/^(\S+)\s*(.*)$/);
+    out.push({ name: m[1], cue: m[2], section, flags: [] });
+  }
+  return out;
+}
+
+async function load(keepName) {
+  const cfg = await (await fetch('/api/cuts')).json();
+  $('session').textContent = cfg.session;
+  items = parseList(cfg.list);
+  const byName = new Map(items.map((it) => [it.name, it]));
+  for (const c of cfg.cuts) {
+    let it = byName.get(c.name);
+    if (!it) { it = { name: c.name, cue: '', section: 'not in list', flags: [] }; items.push(it); byName.set(c.name, it); }
+    it.dir = c.dir; it.mtime = c.mtime;
+  }
+  // Report lines look like "KIND ...  NAME  (take-NN @ 12.3s)...": the name is the token before "(take".
+  for (const line of cfg.report.split('\n')) {
+    const m = line.match(/(\S+)\s+\(take-\d+ @/);
+    if (m && byName.has(m[1])) byName.get(m[1]).flags.push(line.trim());
+  }
+  for (const it of items) {
+    it.meta = cfg.meta[it.name] ?? null;
+    const rr = cfg.review.rerecord[it.name];
+    it.rerecord = rr && it.meta && rr.take === it.meta.take ? rr : null;
+    it.flags = it.flags.filter((f) => !f.startsWith('RE-RECORD'));
+  }
+  // Only show list items a take has reached: cut, or flagged by the splitter.
+  const reached = items.filter((it) => it.dir || it.flags.length);
+  items = reached;
+  cache.clear();
+  render();
+  const k = keepName ? view.findIndex((i) => items[i].name === keepName) : -1;
+  select(k >= 0 ? k : 0, false);
+}
+
+function render() {
+  const only = $('onlyFlag').checked;
+  view = items.map((_, i) => i).filter((i) => !only || items[i].flags.length || items[i].rerecord);
+  const el = $('list');
+  el.innerHTML = '';
+  let section = null;
+  view.forEach((i, v) => {
+    const it = items[i];
+    if (it.section !== section) {
+      section = it.section;
+      const h = document.createElement('h4');
+      h.textContent = section || '—';
+      el.appendChild(h);
+    }
+    const d = document.createElement('div');
+    d.className = 'it' + (it.dir ? '' : ' missing') + (it.flags.length ? ' flag' : '') +
+      (it.rerecord ? ' rr' : '') + (it.meta?.manual ? ' man' : '');
+    d.dataset.v = v;
+    d.innerHTML = '<span class="w"></span><span class="c"></span><span class="d"></span>';
+    d.querySelector('.w').textContent = it.name;
+    d.querySelector('.c').innerHTML = cueHtml(it.cue);
+    d.onclick = () => select(v, true);
+    el.appendChild(d);
+  });
+  $('nCuts').textContent = items.filter((it) => it.dir).length;
+  $('nItems').textContent = items.length;
+  $('nFlags').textContent = items.filter((it) => it.flags.length).length;
+  $('nRR').textContent = items.filter((it) => it.rerecord).length;
+}
+
+async function getCut(it) {
+  const key = `${it.dir}/${it.name}@${it.mtime}`;
+  if (cache.has(key)) return cache.get(key);
+  ctx ??= new AudioContext();
+  const res = await fetch(`/cut?dir=${it.dir}&name=${encodeURIComponent(it.name)}&t=${it.mtime}`);
+  const buf = await ctx.decodeAudioData(await res.arrayBuffer());
+  const ch = buf.getChannelData(0);
+  let peak = 0;
+  for (let k = 0; k < ch.length; k++) { const a = Math.abs(ch[k]); if (a > peak) peak = a; }
+  const out = { buf, peak };
+  cache.set(key, out);
+  return out;
+}
+
+async function select(v, play) {
+  if (!view.length) { $('word').textContent = 'no cuts yet'; return; }
+  cur = Math.max(0, Math.min(view.length - 1, v));
+  const it = items[view[cur]];
+  for (const d of $('list').querySelectorAll('.it')) d.classList.toggle('cur', +d.dataset.v === cur);
+  $('list').querySelector('.it.cur')?.scrollIntoView({ block: 'nearest' });
+  $('section').textContent = it.section;
+  $('word').textContent = it.name;
+  $('cue').innerHTML = cueHtml(it.cue);
+  $('flags').textContent = it.flags.join('  ·  ');
+  $('rr').textContent = it.rerecord ? `✗ marked for re-record${it.rerecord.note ? ': ' + it.rerecord.note : ''}` : '';
+  stop();
+  if (!it.dir) { $('info').textContent = 'no cut (see flag)'; drawWave(null); return; }
+  const cut = await getCut(it);
+  if (items[view[cur]] !== it) return; // moved on while loading
+  const peakDb = 20 * Math.log10(cut.peak || 1e-9);
+  $('info').textContent = `${cut.buf.duration.toFixed(2)} s · peak ${peakDb.toFixed(1)} dBFS · ${it.dir}/${it.name}.wav`;
+  const d = $('list').querySelector('.it.cur .d');
+  if (d) d.textContent = cut.buf.duration.toFixed(2);
+  drawWave(cut);
+  if (play) playCut(cut, 0);
+}
+
+function stop() {
+  if (srcNode) { srcNode.onended = null; try { srcNode.stop(); } catch {} srcNode = null; }
+  cancelAnimationFrame(raf);
+}
+
+function playCut(cut, offset) {
+  stop();
+  ctx.resume();
+  const gain = ctx.createGain();
+  gain.gain.value = $('norm').checked && cut.peak > 0 ? Math.min(100, Math.pow(10, BOOST_TO / 20) / cut.peak) : 1;
+  srcNode = ctx.createBufferSource();
+  srcNode.buffer = cut.buf;
+  srcNode.connect(gain).connect(ctx.destination);
+  srcNode.start(0, offset);
+  playStart = ctx.currentTime; playOffset = offset; playDur = cut.buf.duration;
+  const tick = () => {
+    const t = playOffset + ctx.currentTime - playStart;
+    drawWave(cut, t);
+    if (t < playDur) raf = requestAnimationFrame(tick);
+    else drawWave(cut);
+  };
+  srcNode.onended = () => { cancelAnimationFrame(raf); drawWave(cut); };
+  raf = requestAnimationFrame(tick);
+}
+
+function drawWave(cut, at) {
+  const cv = $('wave');
+  const dpr = window.devicePixelRatio || 1;
+  const W = cv.clientWidth * dpr, H = cv.clientHeight * dpr;
+  if (cv.width !== W) cv.width = W;
+  if (cv.height !== H) cv.height = H;
+  const g = cv.getContext('2d');
+  const css = getComputedStyle(document.documentElement);
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = css.getPropertyValue('--line'); g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.stroke();
+  if (!cut) return;
+  const ch = cut.buf.getChannelData(0);
+  // Scale to the cut's own peak so quiet cuts are still readable.
+  const scale = cut.peak > 0 ? (H / 2 - 4) / cut.peak : 1;
+  const per = ch.length / W;
+  g.fillStyle = css.getPropertyValue('--accent');
+  for (let x = 0; x < W; x++) {
+    let lo = 0, hi = 0;
+    const a = Math.floor(x * per), b = Math.min(ch.length, Math.floor((x + 1) * per));
+    for (let k = a; k < b; k++) { const s = ch[k]; if (s < lo) lo = s; if (s > hi) hi = s; }
+    g.fillRect(x, H / 2 - hi * scale, 1, Math.max(1, (hi - lo) * scale));
+  }
+  const it = items[view[cur]];
+  if (it?.meta) {
+    const x = ((it.meta.onset - it.meta.start) / cut.buf.duration) * W;
+    g.fillStyle = it.meta.manual ? css.getPropertyValue('--text') : css.getPropertyValue('--good');
+    g.fillRect(x - dpr, 0, 2 * dpr, H);
+  }
+  if (at != null) {
+    g.fillStyle = css.getPropertyValue('--warn');
+    g.fillRect((at / cut.buf.duration) * W, 0, 2 * dpr, H);
+  }
+}
+
+$('wave').addEventListener('click', async (e) => {
+  const it = items[view[cur]];
+  if (!it?.dir) return;
+  const cut = await getCut(it);
+  const r = e.currentTarget.getBoundingClientRect();
+  const off = ((e.clientX - r.left) / r.width) * cut.buf.duration;
+  if (e.shiftKey && it.meta) {
+    await setReview(it, { onset: it.meta.start + off });
+    await resplit();
+    return;
+  }
+  playCut(cut, off);
+});
+
+$('onlyFlag').addEventListener('change', () => {
+  const name = items[view[cur]]?.name;
+  render();
+  const k = view.findIndex((i) => items[i].name === name);
+  select(k >= 0 ? k : 0, false);
+});
+
+async function setReview(it, change) {
+  const res = await fetch('/api/review', {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ name: it.name, take: it.meta.take, ...change }),
+  });
+  if (!res.ok) throw new Error((await res.json()).error);
+  return res.json();
+}
+
+async function toggleRerecord(withNote) {
+  const it = items[view[cur]];
+  if (!it?.meta) return;
+  let note;
+  if (!it.rerecord && withNote) { note = prompt(`Why re-record "${it.name}"?`) ?? undefined; if (note === undefined) return; }
+  const r = await setReview(it, { rerecord: !it.rerecord, note });
+  const e = r.rerecord[it.name];
+  it.rerecord = e && e.take === it.meta.take ? e : null;
+  render();
+  select(cur, false);
+}
+
+async function resplit() { $('splitBtn').click(); }
+
+window.addEventListener('keydown', (e) => { if (e.key === 'Shift') $('wave').classList.add('shift'); });
+window.addEventListener('keyup', (e) => { if (e.key === 'Shift') $('wave').classList.remove('shift'); });
+
+$('splitBtn').addEventListener('click', async () => {
+  if ($('splitBtn').disabled) return;
+  const name = items[view[cur]]?.name;
+  $('splitBtn').disabled = true;
+  $('log').textContent = 'splitting…';
+  try {
+    const res = await fetch(`/api/split?noise=${encodeURIComponent($('noise').value.trim())}`, { method: 'POST' });
+    const j = await res.json();
+    $('log').textContent = j.out ?? j.error;
+    await load(name);
+  } finally {
+    $('splitBtn').disabled = false;
+  }
+});
+
+document.addEventListener('keydown', async (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === 'INPUT') return;
+  const k = e.key.toLowerCase();
+  if (k === 'j' || k === 'arrowdown') select(cur + 1, true);
+  else if (k === 'k' || k === 'arrowup') select(cur - 1, true);
+  else if (k === ' ' || k === 'enter') {
+    const it = items[view[cur]];
+    if (it?.dir) playCut(await getCut(it), 0);
+  } else if (k === 'x') {
+    toggleRerecord(e.shiftKey);
+  } else if (k === 'u') {
+    const it = items[view[cur]];
+    if (!it?.meta?.manual) return;
+    setReview(it, { onset: null }).then(resplit);
+  } else if (k === 'f') {
+    for (let s = 1; s <= view.length; s++) {
+      const v = (cur + s) % view.length;
+      if (items[view[v]].flags.length || items[view[v]].rerecord) { select(v, true); break; }
+    }
+  } else return;
+  e.preventDefault();
+});
+
+window.addEventListener('resize', () => { const it = items[view[cur]]; if (it?.dir) getCut(it).then((c) => drawWave(c)); });
+
+load().catch((e) => { $('word').textContent = 'error'; $('log').textContent = String(e); });
+</script>
+</body>
+</html>

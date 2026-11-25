@@ -79,6 +79,19 @@ npm run normalize -- sessions/<session>/03-split/words -o sessions/<session>/04-
   kept more than once, the last take wins. It writes `leftover.txt` (what's
   still unrecorded, ready to use as the next list) and `split-report.txt`
   (no speech, suspiciously long, or cut at the key: listen to these).
+- Each cut is the main utterance (the longest stretch of sound, plus neighbours
+  within 0.35 s) with 0.2 s of lead-in and tail; stray ticks further out are
+  dropped (a long one is reported as `EXTRA SOUND`). In a quiet room, pass a lower
+  threshold so unvoiced sounds (P, T, K, HH, CH) are found: `--noise -55dB`
+  (the 11-25 test: floor about -69 dB; -40 dB lost all five).
+- Review at `http://127.0.0.1:7771/review` (linked from the recorder): plays each
+  cut (boosted to -3 dB for listening; files unchanged), with the waveform and the
+  report's flags. `X` marks a cut for re-recording (`Shift+X` with a note): the
+  recorder then shows it as not done and `leftover.txt` lists it again, until a
+  later take keeps it. `Shift`+click the waveform sets where speech really starts
+  when a stray sound fooled the split; `U` clears it. Both re-run the split, and are
+  kept per take in `<session>/review.json`. The split writes `03-split/cuts.json`
+  (each cut's position in its take) for this page.
 - The browser's echo cancellation, noise suppression and AGC are requested off.
   The page warns if the browser kept any on. Run `npm run validate` on a take's
   `.wav` the first time you use a new browser or mic.

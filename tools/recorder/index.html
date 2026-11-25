@@ -36,6 +36,7 @@
   #section { color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
   #word { font-size: clamp(64px, 12vw, 160px); font-weight: 600; line-height: 1.05; text-align: center; }
   #cue { font-size: 26px; color: var(--muted); min-height: 1.4em; text-align: center; }
+  #cue b, #list .c b { color: var(--text); font-weight: 700; }
   #banner { font-size: 22px; color: var(--warn); min-height: 1.4em; }
   #upcoming { display: flex; gap: 28px; margin-top: 18px; color: var(--muted); font-size: 28px; }
   #upcoming span:first-child { color: var(--text); opacity: .8; }
@@ -69,6 +70,7 @@
   <div id="meter"><div class="zone"></div><div class="bar"></div><div class="hold"></div></div>
   <span id="meterTxt" class="stat">– dBFS</span>
   <span style="flex:1"></span>
+  <a href="/review" target="review" style="color:var(--accent)">Review cuts ↗</a>
   <select id="dev" title="Input device"><option value="">default input</option></select>
   <button id="micBtn">Open mic</button>
   <button id="startBtn" class="primary" disabled>Start take</button>
@@ -132,6 +134,12 @@ function parseList(text) {
   return out;
 }
 
+// "f[a]ther" -> f<b>a</b>ther: brackets in the list mark the letters that carry the target sound.
+function cueHtml(cue) {
+  const esc = cue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return esc.replace(/\[([^\]]+)\]/g, '<b>$1</b>');
+}
+
 function renderList() {
   const el = $('list');
   el.innerHTML = '';
@@ -148,7 +156,7 @@ function renderList() {
     d.dataset.i = it.i;
     d.innerHTML = `<span class="n">${it.i + 1}</span><span class="w"></span><span class="c"></span>`;
     d.querySelector('.w').textContent = it.name;
-    d.querySelector('.c').textContent = it.cue;
+    d.querySelector('.c').innerHTML = cueHtml(it.cue);
     d.onclick = () => jump(it.i);
     el.appendChild(d);
     if (lastStop === it.i) {
@@ -170,7 +178,7 @@ function refresh() {
   const it = items[cur];
   $('section').textContent = it ? it.section : '';
   $('word').textContent = it ? it.name : 'end of list';
-  $('cue').textContent = it ? it.cue : '';
+  $('cue').innerHTML = it ? cueHtml(it.cue) : '';
   const next = [];
   for (let j = cur + 1; j < items.length && next.length < 4; j++) {
     if (!(done.get(items[j].name) > 0)) next.push(items[j].name);
@@ -481,6 +489,12 @@ $('stopBtn').onclick = stopTake;
       if (s.status === 'skip' && !(done.get(s.name) > 0)) flagged.add(s.name);
     }
     if (typeof t.stoppedAt === 'number') lastStop = t.stoppedAt;
+  }
+  // Marked for re-recording on /review: not done until a later take keeps it again.
+  const lastKept = new Map();
+  for (const t of cfg.takes) for (const s of t.segments ?? []) if (s.status === 'ok') lastKept.set(s.name, t.take);
+  for (const [name, r] of Object.entries(cfg.review?.rerecord ?? {})) {
+    if (lastKept.get(name) === r.take) { done.delete(name); flagged.add(name); }
   }
   cur = nextOpen(lastStop ?? 0);
   if (cur >= items.length) cur = nextOpen(0);
