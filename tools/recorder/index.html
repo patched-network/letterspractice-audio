@@ -20,7 +20,10 @@
   button { background: var(--surface); color: var(--text); border: 1px solid var(--line);
     border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
   button.primary { background: var(--accent); color: #0b1220; border-color: var(--accent); font-weight: 600; }
-  button:disabled { opacity: .4; cursor: default; }
+  button:disabled, select:disabled { opacity: .4; cursor: default; }
+  select { background: var(--surface); color: var(--text); border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 8px; font: inherit; max-width: 260px; }
+  #stage { cursor: pointer; }
   #meter { position: relative; width: 220px; height: 14px; background: var(--surface);
     border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
   #meter .zone { position: absolute; top: 0; bottom: 0; background: rgba(92,201,138,.18); }
@@ -66,6 +69,7 @@
   <div id="meter"><div class="zone"></div><div class="bar"></div><div class="hold"></div></div>
   <span id="meterTxt" class="stat">– dBFS</span>
   <span style="flex:1"></span>
+  <select id="dev" title="Input device"><option value="">default input</option></select>
   <button id="micBtn">Open mic</button>
   <button id="startBtn" class="primary" disabled>Start take</button>
   <button id="stopBtn" disabled>Stop (Esc)</button>
@@ -81,14 +85,14 @@
   <aside id="list"></aside>
 </main>
 <footer>
-  <kbd>Space</kbd> keep &amp; next ·
+  <kbd>Space</kbd> or tap the word: keep &amp; next ·
   <kbd>R</kbd> redo this one ·
   <kbd>←</kbd> back (previous was bad) ·
   <kbd>S</kbd> skip &amp; flag ·
   <kbd>P</kbd> pause ·
   <kbd>Esc</kbd> stop take ·
   click a word to jump there.
-  Press after the word has finished; the split trims the silence.
+  Press after the word has finished. Quietest: tap the touchpad, keyboard away from the mic.
 </footer>
 
 <script>
@@ -196,10 +200,50 @@ class Tap extends AudioWorkletProcessor {
 }
 registerProcessor('tap', Tap);`;
 
+const DEV_KEY = 'recorder.deviceLabel';
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } }
+
+async function listDevices() {
+  const sel = $('dev');
+  const prev = sel.value;
+  const inputs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audioinput');
+  sel.innerHTML = '<option value="">default input</option>' + inputs
+    .filter((d) => d.deviceId && d.deviceId !== 'default')
+    .map((d, k) => `<option value="${d.deviceId}">${(d.label || `input ${k + 1}`).replace(/[<&]/g, '')}</option>`)
+    .join('');
+  // Keep the current choice; else the remembered one; else anything that looks like the Yeti.
+  const want = store(DEV_KEY);
+  const opts = [...sel.options];
+  const pick = opts.find((o) => o.value && o.value === prev)
+    ?? opts.find((o) => want && o.textContent === want)
+    ?? opts.find((o) => /yeti/i.test(o.textContent));
+  if (pick) sel.value = pick.value;
+  return inputs;
+}
+
+async function closeMic() {
+  if (stream) stream.getTracks().forEach((t) => t.stop());
+  if (ctx) await ctx.close().catch(() => {});
+  stream = ctx = src = node = null;
+}
+
 async function openMic() {
+  await closeMic();
+  const deviceId = $('dev').value;
   stream = await navigator.mediaDevices.getUserMedia({
-    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 },
+    audio: {
+      ...(deviceId ? { deviceId: { exact: deviceId } } : {}),
+      echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1,
+    },
   });
+  // Labels only show once permission is granted, so list again now.
+  await listDevices();
+  if (!deviceId) {
+    const id = stream.getAudioTracks()[0].getSettings().deviceId;
+    if (id && [...$('dev').options].some((o) => o.value === id)) $('dev').value = id;
+  }
+  const chosen = $('dev').selectedOptions[0];
+  if (chosen && chosen.value) store(DEV_KEY, chosen.textContent);
   ctx = new AudioContext();
   await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET], { type: 'text/javascript' })));
   src = ctx.createMediaStreamSource(stream);
@@ -213,10 +257,17 @@ async function openMic() {
     $('banner').textContent = 'Warning: the browser kept some voice processing on: ' +
       ['echoCancellation', 'noiseSuppression', 'autoGainControl'].filter((k) => s[k]).join(', ');
   } else {
-    $('banner').textContent = `Mic open (${track.label || 'default'}, ${ctx.sampleRate} Hz). Peaks should land in the green zone.`;
+    $('banner').textContent = `Mic open: ${track.label || 'default'}, ${ctx.sampleRate} Hz. Peaks should land in the green zone.`;
   }
-  $('micBtn').disabled = true;
+  $('micBtn').textContent = 'Reopen mic';
   $('startBtn').disabled = false;
+}
+
+// Every key and pointer press/release during a take, as a sample position:
+// split-marked keeps cuts clear of their clicks.
+function noteInput() { if (take && state !== 'idle') take.inputs.push(samples); }
+for (const ev of ['keydown', 'keyup', 'pointerdown', 'pointerup']) {
+  window.addEventListener(ev, (e) => { if (!e.repeat) noteInput(); }, true);
 }
 
 function onBlock(f32) {
@@ -262,7 +313,7 @@ function saveMarkers() {
   if (!take) return chain;
   const snapshot = JSON.stringify({
     take: take.id, list: listPath, sampleRate: take.sampleRate, startedAt: take.startedAt,
-    roomTone: take.roomTone, stoppedAt: cur, segments: take.segments,
+    roomTone: take.roomTone, stoppedAt: cur, segments: take.segments, inputs: take.inputs,
   });
   const id = take.id;
   chain = chain.then(() => post(`/api/markers?take=${id}`, snapshot));
@@ -287,10 +338,11 @@ let listPath = '';
 
 async function startTake() {
   const { take: id } = await post('/api/take', '');
-  take = { id, segments: [], sampleRate: ctx.sampleRate, startedAt: new Date().toISOString(), roomTone: null };
+  take = { id, segments: [], inputs: [], sampleRate: ctx.sampleRate, startedAt: new Date().toISOString(), roomTone: null };
   samples = 0; pending = [];
   $('takeId').textContent = id;
   $('startBtn').disabled = true; $('stopBtn').disabled = false;
+  $('dev').disabled = true; $('micBtn').disabled = true;
   document.body.className = 'tone';
   state = 'tone';
   flushTimer = setInterval(flush, FLUSH_MS);
@@ -326,6 +378,7 @@ async function stopTake() {
   take = null;
   $('takeId').textContent = '–';
   $('startBtn').disabled = false; $('stopBtn').disabled = true;
+  $('dev').disabled = false; $('micBtn').disabled = false;
   renderList(); refresh();
 }
 
@@ -395,6 +448,24 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('beforeunload', (e) => { if (take) { e.preventDefault(); e.returnValue = ''; } });
 
 $('micBtn').onclick = () => openMic().catch((e) => { $('banner').textContent = 'Mic failed: ' + e; });
+$('dev').onchange = () => { if (ctx && !take) $('micBtn').click(); };
+navigator.mediaDevices.addEventListener('devicechange', async () => {
+  const before = $('dev').value;
+  await listDevices();
+  const yeti = [...$('dev').options].find((o) => /yeti/i.test(o.textContent));
+  if (!take && yeti && before !== yeti.value) {
+    $('dev').value = yeti.value;
+    $('banner').textContent = `${yeti.textContent} connected. Selected; open the mic to use it.`;
+    if (ctx) $('micBtn').click();
+  } else if (take && stream && stream.getAudioTracks()[0].readyState === 'ended') {
+    $('banner').textContent = 'The mic disconnected mid-take. Press Esc to save what was recorded.';
+  }
+});
+listDevices().catch(() => {});
+$('stage').addEventListener('click', () => {
+  if (state !== 'rec') return;
+  keep(); saveMarkers(); refresh();
+});
 $('startBtn').onclick = startTake;
 $('stopBtn').onclick = stopTake;
 

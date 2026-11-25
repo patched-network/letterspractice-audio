@@ -6,6 +6,7 @@
  *   npm run split-marked -- sessions/<session> [--noise -40dB] [--no-highpass]
  *
  * Reads   <session>/01-raw/take-NN.{pcm|wav,json}
+ *         <session>/02-denoised/take-NN.wav          (if present: used instead of the raw audio)
  * Writes  <session>/03-split/words/<word>.wav
  *         <session>/03-split/arpa/<PHONEME>.wav     (ALL-CAPS names)
  *         <session>/leftover.txt                    (items never kept, in list order)
@@ -16,8 +17,13 @@
  * silencedetect finds the speech; the cut is that span plus SEGMENT_PADDING,
  * clamped to the window. With several kept takes of one item, the last wins.
  *
+ * Whole-take processing (e.g. Audacity noise reduction profiled on the take's
+ * opening room tone) goes in 02-denoised/ under the same name. It must keep the
+ * take's length and timing: the markers are sample positions. A file that is
+ * shorter or longer than the raw take is refused.
+ *
  * The 80 Hz highpass (RECORDING.md §2) is applied at the cut unless
- * --no-highpass. Then normalize as usual:
+ * --no-highpass (pass that if 02-denoised already has it; doubling it is harmless). Then normalize as usual:
  *   npm run normalize -- <session>/03-split/words -o <session>/04-normalized/words
  */
 import fs from 'fs';
@@ -35,7 +41,7 @@ const MIN_SPEECH = 0.08; // s; shorter than this is a click, not a take
 const LONG_SPEECH = 2.0; // s; longer suggests a double take or chatter
 
 interface Segment { i: number; name: string; start: number; end: number; status: string }
-interface Take { take: string; list: string; sampleRate: number; segments: Segment[]; stoppedAt?: number }
+interface Take { take: string; list: string; sampleRate: number; segments: Segment[]; stoppedAt?: number; inputs?: number[] }
 
 const args = process.argv.slice(2);
 const flag = (f: string) => { const k = args.indexOf(f); if (k < 0) return null; return args.splice(k, 2)[1]; };
@@ -51,22 +57,50 @@ if (!SESSION || !fs.existsSync(path.join(SESSION, '01-raw'))) {
 const RAW = path.join(SESSION, '01-raw');
 const OUT = path.join(SESSION, '03-split');
 
-function inputArgs(take: Take): string[] {
+const DENOISED = path.join(SESSION, '02-denoised');
+const LENGTH_TOLERANCE = 0.03; // s; container rounding, not a real shift
+
+async function durationOf(file: string): Promise<{ seconds: number; rate: number }> {
+  const { stderr } = await run(FFMPEG, ['-hide_banner', '-i', file], {}).catch((e) => e);
+  const d = String(stderr).match(/Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/);
+  const r = String(stderr).match(/Audio:.*?(\d+) Hz/);
+  if (!d || !r) throw new Error(`can't read ${file}`);
+  return { seconds: +d[1] * 3600 + +d[2] * 60 + parseFloat(d[3]), rate: +r[1] };
+}
+
+/** The audio to cut from: 02-denoised/<take>.wav if present (and safe), else the raw take. */
+async function inputArgs(take: Take): Promise<string[]> {
   const wav = path.join(RAW, `${take.take}.wav`);
   const pcm = path.join(RAW, `${take.take}.pcm`);
   // The .pcm is always complete up to the last flush; the .wav only exists for stopped takes.
-  return fs.existsSync(pcm)
+  const raw = fs.existsSync(pcm)
     ? ['-f', 's16le', '-ar', String(take.sampleRate), '-ac', '1', '-i', pcm]
     : ['-i', wav];
+  const rawSeconds = fs.existsSync(pcm) ? fs.statSync(pcm).size / 2 / take.sampleRate : (await durationOf(wav)).seconds;
+
+  const processed = path.join(DENOISED, `${take.take}.wav`);
+  if (!fs.existsSync(processed)) {
+    console.log(`${take.take}: raw audio`);
+    return raw;
+  }
+  const p = await durationOf(processed);
+  if (p.rate !== take.sampleRate) {
+    throw new Error(`${processed} is ${p.rate} Hz but the take is ${take.sampleRate} Hz: export at the take's rate (markers are sample positions)`);
+  }
+  if (Math.abs(p.seconds - rawSeconds) > LENGTH_TOLERANCE) {
+    throw new Error(`${processed} is ${p.seconds.toFixed(3)} s but the raw take is ${rawSeconds.toFixed(3)} s: the processing changed the length, so the markers no longer line up`);
+  }
+  console.log(`${take.take}: ${path.relative(SESSION, processed)}`);
+  return ['-i', processed];
 }
 
-async function speechSpan(input: string[], t0: number, t1: number): Promise<[number, number] | null> {
+/** Non-silent stretches of [t0, t1], in absolute seconds. */
+async function blobs(input: string[], t0: number, t1: number): Promise<[number, number][]> {
   const { stderr } = await run(FFMPEG, [
     '-hide_banner', '-ss', t0.toFixed(3), '-to', t1.toFixed(3), ...input,
-    '-af', `${highpass ? 'highpass=f=80:poles=2,' : ''}silencedetect=noise=${noise}:d=0.15`, '-f', 'null', '-',
+    '-af', `${highpass ? 'highpass=f=80:poles=2,' : ''}silencedetect=noise=${noise}:d=0.03`, '-f', 'null', '-',
   ]).catch((e) => e);
   const dur = t1 - t0;
-  // Speech = complement of silences within [0, dur]
   const sil: [number, number][] = [];
   let open: number | null = null;
   for (const line of String(stderr).split('\n')) {
@@ -76,12 +110,20 @@ async function speechSpan(input: string[], t0: number, t1: number): Promise<[num
     if (e && open !== null) { sil.push([open, parseFloat(e[1])]); open = null; }
   }
   if (open !== null) sil.push([open, dur]);
-  let lo = 0, hi = dur;
-  if (sil.length && sil[0][0] <= 0.01) lo = sil[0][1];
-  if (sil.length && sil[sil.length - 1][1] >= dur - 0.01) hi = sil[sil.length - 1][0];
-  if (hi - lo < MIN_SPEECH) return null;
-  return [t0 + lo, t0 + hi];
+  const out: [number, number][] = [];
+  let at = 0;
+  for (const [a, b] of sil) { if (a > at + 0.001) out.push([t0 + at, t0 + a]); at = Math.max(at, b); }
+  if (at < dur - 0.001) out.push([t0 + at, t0 + dur]);
+  return out;
 }
+
+/**
+ * Where a key/pointer press could be heard: the event is stamped with the
+ * samples captured so far, and input latency puts its sound a little later.
+ */
+const CLICK_BEFORE = 0.05;
+const CLICK_AFTER = 0.15;
+const CLICK_MAX = 0.15; // a blob this short inside a click zone is the click
 
 async function main() {
   const takes: Take[] = fs.readdirSync(RAW).filter((f) => /^take-\d+\.json$/.test(f)).sort()
@@ -96,24 +138,41 @@ async function main() {
 
   const report: string[] = [];
   let n = 0;
+  let clicks = 0;
+  const inputs = new Map<string, string[]>();
   for (const [name, { take, seg }] of chosen) {
     const sr = take.sampleRate;
     const w0 = seg.start / sr;
     const w1 = seg.end / sr + TAIL;
-    const input = inputArgs(take);
-    const span = await speechSpan(input, w0, w1);
+    if (!inputs.has(take.take)) inputs.set(take.take, await inputArgs(take));
+    const input = inputs.get(take.take)!;
     const where = `${take.take} @ ${w0.toFixed(1)}s`;
-    if (!span) { report.push(`NO SPEECH  ${name}  (${where})`); continue; }
+    const zones = (take.inputs ?? []).map((x) => [x / sr - CLICK_BEFORE, x / sr + CLICK_AFTER] as const)
+      .filter(([z0, z1]) => z1 > w0 && z0 < w1);
+    const inZone = ([b0, b1]: [number, number]) => zones.some(([z0, z1]) => b0 < z1 && b1 > z0);
+    const all = await blobs(input, w0, w1);
+    const speech = all.filter((bl) => !(bl[1] - bl[0] <= CLICK_MAX && inZone(bl)));
+    clicks += all.length - speech.length;
+    const span: [number, number] | null = speech.length ? [speech[0][0], speech[speech.length - 1][1]] : null;
+    if (!span || span[1] - span[0] < MIN_SPEECH) { report.push(`NO SPEECH  ${name}  (${where})`); continue; }
+    if (zones.some(([z0, z1]) => z0 + CLICK_BEFORE > span[0] && z1 - CLICK_AFTER < span[1])) {
+      report.push(`KEY DURING SPEECH  ${name}  (${where}): listen for a click`);
+    }
     const len = span[1] - span[0];
     if (len > LONG_SPEECH) report.push(`LONG ${len.toFixed(1)}s  ${name}  (${where}): double take?`);
     if (span[1] >= w1 - 0.02) report.push(`RUNS PAST KEY  ${name}  (${where}): tail may be cut`);
-    const a = Math.max(w0, span[0] - SEGMENT_PADDING);
-    const b = Math.min(w1, span[1] + SEGMENT_PADDING);
+    // Pad, but stop short of any click zone on either side.
+    let a = Math.max(w0, span[0] - SEGMENT_PADDING);
+    let b = Math.min(w1, span[1] + SEGMENT_PADDING);
+    for (const [z0, z1] of zones) {
+      if (z1 <= span[0] && z1 > a) a = z1;
+      if (z0 >= span[1] && z0 < b) b = z0;
+    }
     const dir = path.join(OUT, /^[A-Z_]+$/.test(name) ? 'arpa' : 'words');
     fs.mkdirSync(dir, { recursive: true });
     await run(FFMPEG, [
       '-y', '-hide_banner', '-loglevel', 'error', '-ss', a.toFixed(3), '-to', b.toFixed(3), ...input,
-      ...(highpass ? ['-af', 'highpass=f=80:poles=2'] : []), '-c:a', 'pcm_s16le', path.join(dir, `${name}.wav`),
+      ...(highpass ? ['-af', 'highpass=f=80:poles=2'] : []), '-ac', '1', '-c:a', 'pcm_s16le', path.join(dir, `${name}.wav`),
     ]);
     n++;
   }
@@ -133,7 +192,7 @@ async function main() {
     console.log(`leftover.txt: ${cleaned.filter((l) => !l.startsWith('#')).length} items not yet kept`);
   }
   fs.writeFileSync(path.join(SESSION, 'split-report.txt'), report.join('\n') + '\n');
-  console.log(`Split ${n} items into ${OUT}/{words,arpa}`);
+  console.log(`Split ${n} items into ${OUT}/{words,arpa}; ignored ${clicks} click-like blips at key/pointer events`);
   if (report.length) console.log(`${report.length} to check (split-report.txt):\n  ` + report.join('\n  '));
 }
 

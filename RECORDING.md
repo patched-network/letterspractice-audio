@@ -54,8 +54,13 @@ npm run split-marked -- sessions/<session>     # -> 03-split/{words,arpa}/, left
 npm run normalize -- sessions/<session>/03-split/words -o sessions/<session>/04-normalized/words
 ```
 
-- Open mic → check that peaks sit in the green zone (-12 to -3 dBFS) → Start take.
-  Each take begins with 5 s of room tone.
+- Pick the input (it selects the Yeti automatically when plugged in and remembers your
+  choice) → Open mic → check that peaks sit in the green zone (-12 to -3 dBFS) →
+  Start take. Each take begins with 5 s of room tone.
+- Tapping the word (the touchpad, which is near silent) keeps it and moves on, as
+  does `Space`. Keep the keyboard behind or beside the Yeti (outside its pickup
+  pattern). The page logs every key and pointer event, and the split cuts around
+  their clicks (a press in the middle of a word is flagged in `split-report.txt`).
 - Keys: `Space` keep & next, `R` redo this one, `←` back (the previous one was
   bad), `S` skip & flag, `P` pause, `Esc` stop. Click any item to jump to it.
   Press after the word has finished. The split trims silence.
@@ -63,7 +68,14 @@ npm run normalize -- sessions/<session>/03-split/words -o sessions/<session>/04-
   A crash loses seconds. Reloading the page resumes after the last stop.
 - Lists: one item per line, first token = file name, the rest is a cue shown
   under it. `# heading` lines are sections. ALL-CAPS names are split into `arpa/`.
-- `split-marked` applies the 80 Hz highpass at the cut, and when an item was
+- Whole-take processing still works, since a take is one continuous file that opens
+  with room tone. Do the noise-floor probe (§2) on `01-raw/take-NN.wav`. If NR is
+  warranted, profile it on the first 5 s in Audacity and export the whole take to
+  `02-denoised/take-NN.wav`. `split-marked` uses that file instead of the raw take.
+  It must keep the length and sample rate (the markers are sample positions), and
+  the split refuses one that doesn't.
+- `split-marked` applies the 80 Hz highpass at the cut (`--no-highpass` if
+  `02-denoised` already has it), and when an item was
   kept more than once, the last take wins. It writes `leftover.txt` (what's
   still unrecorded, ready to use as the next list) and `split-report.txt`
   (no speech, suspiciously long, or cut at the key: listen to these).
