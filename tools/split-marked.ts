@@ -14,8 +14,14 @@
  *
  * Each kept item's window runs from the previous keypress to its own, plus a
  * short tail (people press while a sound is still decaying). Within the window,
- * silencedetect finds the speech; the cut is that span plus SEGMENT_PADDING,
+ * silencedetect finds the sound; the cut is the utterance (the longest blob plus
+ * neighbours within MERGE_GAP; stray ticks are dropped) plus SEGMENT_PADDING,
  * clamped to the window. With several kept takes of one item, the last wins.
+ *
+ * <session>/review.json (from the recorder's /review page) can, per item and take:
+ *   rerecord: keep the cut but report it and list it in leftover.txt;
+ *   onsets:   a hand-placed speech start; sound before it is ignored.
+ * 03-split/cuts.json records where each cut sits in its take, for that page.
  *
  * Whole-take processing (e.g. Audacity noise reduction profiled on the take's
  * opening room tone) goes in 02-denoised/ under the same name. It must keep the
@@ -41,6 +47,11 @@ const MIN_SPEECH = 0.08; // s; shorter than this is a click, not a take
 const LONG_SPEECH = 2.0; // s; longer suggests a double take or chatter
 
 interface Segment { i: number; name: string; start: number; end: number; status: string }
+/** sessions/<s>/review.json, written by the recorder's /review page. Entries apply to the named take only. */
+interface Review {
+  rerecord?: Record<string, { take: string; note?: string; at?: string }>;
+  onsets?: Record<string, { take: string; t: number }>; // t: seconds into the take
+}
 interface Take { take: string; list: string; sampleRate: number; segments: Segment[]; stoppedAt?: number; inputs?: number[] }
 
 const args = process.argv.slice(2);
@@ -121,9 +132,28 @@ async function blobs(input: string[], t0: number, t1: number): Promise<[number, 
  * Where a key/pointer press could be heard: the event is stamped with the
  * samples captured so far, and input latency puts its sound a little later.
  */
-const CLICK_BEFORE = 0.05;
+const CLICK_BEFORE = 0.1; // measured on a laptop keyboard: press noise starts 30-50 ms before the stamp
 const CLICK_AFTER = 0.15;
 const CLICK_MAX = 0.15; // a blob this short inside a click zone is the click
+
+/** Blobs within this gap of the anchor blob belong to the same utterance (covers stop closures). */
+const MERGE_GAP = 0.35;
+/** A left-out blob at least this long is worth a listen. */
+const STRAY_REPORT = 0.12;
+
+/**
+ * The utterance: anchored on the longest blob, grown through neighbours less than
+ * MERGE_GAP apart. Everything else (noise ticks, a stray breath, a second attempt) is stray.
+ */
+function cluster(blobs: [number, number][]): { span: [number, number] | null; stray: [number, number][] } {
+  if (!blobs.length) return { span: null, stray: [] };
+  let k = 0;
+  blobs.forEach((b, i) => { if (b[1] - b[0] > blobs[k][1] - blobs[k][0]) k = i; });
+  let lo = k, hi = k;
+  while (lo > 0 && blobs[lo][0] - blobs[lo - 1][1] < MERGE_GAP) lo--;
+  while (hi < blobs.length - 1 && blobs[hi + 1][0] - blobs[hi][1] < MERGE_GAP) hi++;
+  return { span: [blobs[lo][0], blobs[hi][1]], stray: [...blobs.slice(0, lo), ...blobs.slice(hi + 1)] };
+}
 
 async function main() {
   const takes: Take[] = fs.readdirSync(RAW).filter((f) => /^take-\d+\.json$/.test(f)).sort()
@@ -135,6 +165,11 @@ async function main() {
   for (const take of takes) for (const seg of take.segments) {
     if (seg.status === 'ok') chosen.set(seg.name, { take, seg });
   }
+
+  const reviewFile = path.join(SESSION, 'review.json');
+  const review: Review = fs.existsSync(reviewFile) ? JSON.parse(fs.readFileSync(reviewFile, 'utf8')) : {};
+  const rerecord = new Set<string>();
+  const cutsMeta: Record<string, { dir: string; take: string; start: number; end: number; onset: number; manual: boolean }> = {};
 
   const report: string[] = [];
   let n = 0;
@@ -153,8 +188,20 @@ async function main() {
     const all = await blobs(input, w0, w1);
     const speech = all.filter((bl) => !(bl[1] - bl[0] <= CLICK_MAX && inZone(bl)));
     clicks += all.length - speech.length;
-    const span: [number, number] | null = speech.length ? [speech[0][0], speech[speech.length - 1][1]] : null;
+    const manual = review.onsets?.[name]?.take === take.take ? review.onsets[name].t : null;
+    const { span, stray } = cluster(manual === null ? speech : speech.filter((bl) => bl[1] > manual));
+    if (span && manual !== null) span[0] = Math.max(manual, w0);
+    if (review.rerecord?.[name]?.take === take.take) {
+      rerecord.add(name);
+      const note = review.rerecord[name].note;
+      report.push(`RE-RECORD  ${name}  (${where})${note ? `: ${note}` : ''}`);
+    }
     if (!span || span[1] - span[0] < MIN_SPEECH) { report.push(`NO SPEECH  ${name}  (${where})`); continue; }
+    for (const [b0, b1] of stray) {
+      if (b1 - b0 >= STRAY_REPORT) {
+        report.push(`EXTRA SOUND ${(b1 - b0).toFixed(2)}s at +${(b0 - w0).toFixed(1)}s  ${name}  (${where}): left out; double take?`);
+      }
+    }
     if (zones.some(([z0, z1]) => z0 + CLICK_BEFORE > span[0] && z1 - CLICK_AFTER < span[1])) {
       report.push(`KEY DURING SPEECH  ${name}  (${where}): listen for a click`);
     }
@@ -168,7 +215,9 @@ async function main() {
       if (z1 <= span[0] && z1 > a) a = z1;
       if (z0 >= span[1] && z0 < b) b = z0;
     }
-    const dir = path.join(OUT, /^[A-Z_]+$/.test(name) ? 'arpa' : 'words');
+    const sub = /^[A-Z_]+$/.test(name) ? 'arpa' : 'words';
+    cutsMeta[name] = { dir: sub, take: take.take, start: a, end: b, onset: span[0], manual: manual !== null };
+    const dir = path.join(OUT, sub);
     fs.mkdirSync(dir, { recursive: true });
     await run(FFMPEG, [
       '-y', '-hide_banner', '-loglevel', 'error', '-ss', a.toFixed(3), '-to', b.toFixed(3), ...input,
@@ -185,12 +234,15 @@ async function main() {
       const t = line.trim();
       if (!t) continue;
       if (t.startsWith('#')) { left.push(t); continue; }
-      if (!chosen.has(t.split(/\s+/)[0])) left.push(t);
+      const nm = t.split(/\s+/)[0];
+      if (!chosen.has(nm) || rerecord.has(nm)) left.push(t);
     }
     const cleaned = left.filter((l, k) => !(l.startsWith('#') && (k + 1 >= left.length || left[k + 1].startsWith('#'))));
     fs.writeFileSync(path.join(SESSION, 'leftover.txt'), cleaned.join('\n') + '\n');
     console.log(`leftover.txt: ${cleaned.filter((l) => !l.startsWith('#')).length} items not yet kept`);
   }
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'cuts.json'), JSON.stringify(cutsMeta, null, 1));
   fs.writeFileSync(path.join(SESSION, 'split-report.txt'), report.join('\n') + '\n');
   console.log(`Split ${n} items into ${OUT}/{words,arpa}; ignored ${clicks} click-like blips at key/pointer events`);
   if (report.length) console.log(`${report.length} to check (split-report.txt):\n  ` + report.join('\n  '));
