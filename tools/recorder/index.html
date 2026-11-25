@@ -38,6 +38,18 @@
   #cue { font-size: 26px; color: var(--muted); min-height: 1.4em; text-align: center; }
   #cue b, #list .c b { color: var(--text); font-weight: 700; }
   #banner { font-size: 22px; color: var(--warn); min-height: 1.4em; }
+  dialog#setup { background: var(--surface); color: var(--text); border: 1px solid var(--line);
+    border-radius: 10px; padding: 18px 22px; width: min(720px, calc(100vw - 32px)); max-height: 85vh; }
+  dialog#setup::backdrop { background: rgba(0,0,0,.55); }
+  #setup h2 { margin: 0 0 6px; font-size: 20px; }
+  #setup h3 { margin: 16px 0 6px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  #setup ol, #setup ul { margin: 0; padding-left: 1.3em; }
+  #setup li { margin: 4px 0; }
+  #setup label { display: flex; gap: 8px; align-items: baseline; cursor: pointer; }
+  #setup .live { padding: 6px 10px; border-radius: 6px; background: var(--bg); margin: 8px 0 4px; }
+  #setup .ok { color: var(--good); } #setup .no { color: var(--warn); }
+  #setup .muted { color: var(--muted); }
+  #setup code { font: 13px ui-monospace, monospace; }
   #upcoming { display: flex; gap: 28px; margin-top: 18px; color: var(--muted); font-size: 28px; }
   #upcoming span:first-child { color: var(--text); opacity: .8; }
   body.paused #word, body.idle #word { opacity: .35; }
@@ -71,6 +83,7 @@
   <span id="meterTxt" class="stat">– dBFS</span>
   <span style="flex:1"></span>
   <a href="/review" target="review" style="color:var(--accent)">Review cuts ↗</a>
+  <button id="setupBtn" title="Blue Yeti setup checklist">Mic setup</button>
   <select id="dev" title="Input device"><option value="">default input</option></select>
   <button id="micBtn">Open mic</button>
   <button id="startBtn" class="primary" disabled>Start take</button>
@@ -86,6 +99,30 @@
   </div>
   <aside id="list"></aside>
 </main>
+<dialog id="setup">
+  <h2>Mic setup: Blue Yeti</h2>
+  <div class="live" id="setupLive"></div>
+  <h3>Before each session</h3>
+  <ol>
+    <li><label><input type="checkbox"> Yeti plugged in and picked in the input dropdown; after <i>Open mic</i>, no "voice processing" warning.</label></li>
+    <li><label><input type="checkbox"> Pattern knob (back) on <b>cardioid</b> (the heart shape).</label></li>
+    <li><label><input type="checkbox"> Mute LED <b>solid</b> red (flashing = muted).</label></li>
+    <li><label><input type="checkbox"> Speaking into the <b>front</b> (logo side), not the top; 10–20 cm away, a little off to one side.</label></li>
+    <li><label><input type="checkbox"> Keyboard and laptop <b>behind</b> the mic; towel or foam under the stand.</label></li>
+    <li><label><input type="checkbox"> Heat pump, fans, anything humming <b>off</b>. Headphones in the Yeti for a few seconds: listen to the room.</label></li>
+    <li><label><input type="checkbox"> A few test words: peaks land in the meter's <b>green zone</b> (-12 to -3 dBFS). Adjust the <b>gain knob on the back</b>.</label></li>
+  </ol>
+  <h3>Notes</h3>
+  <ul>
+    <li>The front dial is headphone volume only: it doesn't change the recording.</li>
+    <li>Keep the computer's input level at 100% (<code>wpctl set-volume &lt;id&gt; 1.0</code>) so the knob is the only gain.</li>
+    <li>Keep the distance the same all session: closer changes the voice's tone (more bass), not just the level.</li>
+    <li>Key taps travel up the stand more than through the air. Tap the word area on the touchpad to keep, which is quietest.</li>
+    <li>After the first take: run the noise-floor probe (RECORDING.md §2), split with <code>--noise -55dB</code>, and listen to a few cuts on <a href="/review" target="review" style="color:var(--accent)">the review page</a> before recording the rest.</li>
+  </ul>
+  <p class="muted">Reference room: heat pump on gave a -48 dB floor (unusable); off gave -69 dB.</p>
+  <form method="dialog" style="text-align:right;margin-top:10px"><button class="primary">Close</button></form>
+</dialog>
 <footer>
   <kbd>Space</kbd> or tap the word: keep &amp; next ·
   <kbd>R</kbd> redo this one ·
@@ -350,7 +387,7 @@ async function startTake() {
   samples = 0; pending = [];
   $('takeId').textContent = id;
   $('startBtn').disabled = true; $('stopBtn').disabled = false;
-  $('dev').disabled = true; $('micBtn').disabled = true;
+  $('dev').disabled = true; $('setupBtn').disabled = true; $('micBtn').disabled = true;
   document.body.className = 'tone';
   state = 'tone';
   flushTimer = setInterval(flush, FLUSH_MS);
@@ -386,7 +423,7 @@ async function stopTake() {
   take = null;
   $('takeId').textContent = '–';
   $('startBtn').disabled = false; $('stopBtn').disabled = true;
-  $('dev').disabled = false; $('micBtn').disabled = false;
+  $('dev').disabled = false; $('setupBtn').disabled = false; $('micBtn').disabled = false;
   renderList(); refresh();
 }
 
@@ -455,6 +492,16 @@ document.addEventListener('keydown', (e) => {
 
 window.addEventListener('beforeunload', (e) => { if (take) { e.preventDefault(); e.returnValue = ''; } });
 
+function setupLive() {
+  const opt = $('dev').selectedOptions[0];
+  const track = stream && stream.getAudioTracks()[0];
+  const label = (track && track.readyState === 'live' && track.label) || (opt && opt.value ? opt.textContent : '');
+  const yeti = /yeti/i.test(label);
+  $('setupLive').innerHTML = label
+    ? `<span class="${yeti ? 'ok' : 'no'}">${yeti ? '✓' : '⚠'}</span> Input: ${label.replace(/[<&]/g, '')}${yeti ? '' : ' (not the Yeti)'}`
+    : '<span class="no">⚠</span> Input: browser default (pick the Yeti in the dropdown)';
+}
+$('setupBtn').onclick = () => { setupLive(); $('setup').showModal(); };
 $('micBtn').onclick = () => openMic().catch((e) => { $('banner').textContent = 'Mic failed: ' + e; });
 $('dev').onchange = () => { if (ctx && !take) $('micBtn').click(); };
 navigator.mediaDevices.addEventListener('devicechange', async () => {

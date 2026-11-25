@@ -172,6 +172,7 @@ async function main() {
   const cutsMeta: Record<string, { dir: string; take: string; start: number; end: number; onset: number; manual: boolean }> = {};
 
   const report: string[] = [];
+  const written = new Set<string>();
   let n = 0;
   let clicks = 0;
   const inputs = new Map<string, string[]>();
@@ -219,6 +220,7 @@ async function main() {
     cutsMeta[name] = { dir: sub, take: take.take, start: a, end: b, onset: span[0], manual: manual !== null };
     const dir = path.join(OUT, sub);
     fs.mkdirSync(dir, { recursive: true });
+    written.add(path.join(dir, `${name}.wav`));
     await run(FFMPEG, [
       '-y', '-hide_banner', '-loglevel', 'error', '-ss', a.toFixed(3), '-to', b.toFixed(3), ...input,
       ...(highpass ? ['-af', 'highpass=f=80:poles=2'] : []), '-ac', '1', '-c:a', 'pcm_s16le', path.join(dir, `${name}.wav`),
@@ -241,6 +243,17 @@ async function main() {
     fs.writeFileSync(path.join(SESSION, 'leftover.txt'), cleaned.join('\n') + '\n');
     console.log(`leftover.txt: ${cleaned.filter((l) => !l.startsWith('#')).length} items not yet kept`);
   }
+  // Cuts from an earlier run that this run didn't make (item now NO SPEECH, take deleted) are stale.
+  let stale = 0;
+  for (const sub of ['arpa', 'words']) {
+    const d = path.join(OUT, sub);
+    if (!fs.existsSync(d)) continue;
+    for (const f of fs.readdirSync(d)) {
+      const fp = path.join(d, f);
+      if (f.endsWith('.wav') && !written.has(fp)) { fs.unlinkSync(fp); stale++; }
+    }
+  }
+  if (stale) console.log(`removed ${stale} stale cut(s) from an earlier split`);
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, 'cuts.json'), JSON.stringify(cutsMeta, null, 1));
   fs.writeFileSync(path.join(SESSION, 'split-report.txt'), report.join('\n') + '\n');
