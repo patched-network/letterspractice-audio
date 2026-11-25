@@ -7,7 +7,8 @@
     "split": "tsx tools/split-words.ts",
     "normalize": "tsx tools/normalize-local.ts",
     "record": "tsx tools/recorder/server.ts",
-    "split-marked": "tsx tools/split-marked.ts"
+    "split-marked": "tsx tools/split-marked.ts",
+    "manifest": "tsx tools/build-manifest.ts"
   },
   "devDependencies": {
     "ffmpeg-static": "^5.2.0",

@@ -202,7 +202,8 @@ tools/install-normalized.sh $S/04-normalized r words    # voice c|r; or arpa / p
 ```
 
 Copies each file into place without the `.normalized` suffix and says which
-were added and which replaced. Then commit, and when the app should pick the
+were added and which replaced. Then `npm run manifest` (timings + availability
+in `voices.json`), commit, and when the app should pick the
 changes up, tag (`v2`, …) and bump `ref` + `commit` in the app's `audio.json`
 (see `README.md`). Pushing audio to a running deployment is that deployment's
 business, not this repo's.

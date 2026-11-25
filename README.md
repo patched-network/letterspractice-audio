@@ -17,6 +17,11 @@ falls back to another voice for anything missing.
 | `voices/<v>/arpa/<ARPAbet>.mp3` | isolated sounds, by ARPAbet symbol (`SH`, `AE`, …) |
 | `voices/<v>/phonemes/<name>.mp3` | isolated sounds, by teaching name (`cons_b`, …) (Colin only; unused by the app) |
 
+`voices.json` lists what each voice has, plus the speech span (`speechStart`,
+`speechEnd`, `fileDuration`, in ms) of every word, which the app uses to time the
+letter animations. Regenerate it with `npm run manifest` before tagging
+(`npm run manifest -- --check` fails if it's stale).
+
 Up to `v1` there was one voice, at the top level (`words/`, `arpa/`, `phonemes/`).
 
 ## Using it

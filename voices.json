@@ -1,0 +1,3191 @@
+{
+ "timing": {
+  "noiseThresholdDb": -30,
+  "minSilenceDurationSec": 0.03,
+  "mergeGapMs": 30,
+  "trailingProximityMs": 120,
+  "leadingProximityMs": 10
+ },
+ "voices": {
+  "c": {
+   "words": {
+    "add": {
+     "fileDuration": 790,
+     "speechStart": 178,
+     "speechEnd": 613
+    },
+    "age": {
+     "fileDuration": 910,
+     "speechStart": 193,
+     "speechEnd": 721
+    },
+    "air": {
+     "fileDuration": 720,
+     "speechStart": 161,
+     "speechEnd": 599
+    },
+    "all": {
+     "fileDuration": 790,
+     "speechStart": 198,
+     "speechEnd": 572
+    },
+    "am": {
+     "fileDuration": 790,
+     "speechStart": 171,
+     "speechEnd": 650
+    },
+    "and": {
+     "fileDuration": 840,
+     "speechStart": 158,
+     "speechEnd": 644
+    },
+    "are": {
+     "fileDuration": 740,
+     "speechStart": 190,
+     "speechEnd": 570
+    },
+    "arm": {
+     "fileDuration": 770,
+     "speechStart": 174,
+     "speechEnd": 571
+    },
+    "art": {
+     "fileDuration": 770,
+     "speechStart": 164,
+     "speechEnd": 559
+    },
+    "as": {
+     "fileDuration": 940,
+     "speechStart": 169,
+     "speechEnd": 714
+    },
+    "ask": {
+     "fileDuration": 890,
+     "speechStart": 171,
+     "speechEnd": 545
+    },
+    "at": {
+     "fileDuration": 770,
+     "speechStart": 160,
+     "speechEnd": 549
+    },
+    "back": {
+     "fileDuration": 550,
+     "speechStart": 96,
+     "speechEnd": 451
+    },
+    "bad": {
+     "fileDuration": 1010,
+     "speechStart": 227,
+     "speechEnd": 669
+    },
+    "bag": {
+     "fileDuration": 790,
+     "speechStart": 178,
+     "speechEnd": 635
+    },
+    "bake": {
+     "fileDuration": 740,
+     "speechStart": 200,
+     "speechEnd": 535
+    },
+    "ball": {
+     "fileDuration": 770,
+     "speechStart": 183,
+     "speechEnd": 614
+    },
+    "bank": {
+     "fileDuration": 770,
+     "speechStart": 166,
+     "speechEnd": 570
+    },
+    "bar": {
+     "fileDuration": 770,
+     "speechStart": 191,
+     "speechEnd": 583
+    },
+    "bat": {
+     "fileDuration": 790,
+     "speechStart": 199,
+     "speechEnd": 565
+    },
+    "bay": {
+     "fileDuration": 790,
+     "speechStart": 183,
+     "speechEnd": 627
+    },
+    "be": {
+     "fileDuration": 530,
+     "speechStart": 0,
+     "speechEnd": 347
+    },
+    "beach": {
+     "fileDuration": 840,
+     "speechStart": 185,
+     "speechEnd": 598
+    },
+    "bear": {
+     "fileDuration": 790,
+     "speechStart": 160,
+     "speechEnd": 612
+    },
+    "beat": {
+     "fileDuration": 720,
+     "speechStart": 195,
+     "speechEnd": 549
+    },
+    "bed": {
+     "fileDuration": 430,
+     "speechStart": 83,
+     "speechEnd": 313
+    },
+    "bell": {
+     "fileDuration": 670,
+     "speechStart": 182,
+     "speechEnd": 558
+    },
+    "best": {
+     "fileDuration": 790,
+     "speechStart": 191,
+     "speechEnd": 619
+    },
+    "bet": {
+     "fileDuration": 770,
+     "speechStart": 182,
+     "speechEnd": 508
+    },
+    "big": {
+     "fileDuration": 480,
+     "speechStart": 86,
+     "speechEnd": 374
+    },
+    "bin": {
+     "fileDuration": 650,
+     "speechStart": 197,
+     "speechEnd": 503
+    },
+    "bit": {
+     "fileDuration": 480,
+     "speechStart": 80,
+     "speechEnd": 368
+    },
+    "bite": {
+     "fileDuration": 720,
+     "speechStart": 186,
+     "speechEnd": 513
+    },
+    "black": {
+     "fileDuration": 650,
+     "speechStart": 98,
+     "speechEnd": 544
+    },
+    "board": {
+     "fileDuration": 770,
+     "speechStart": 186,
+     "speechEnd": 602
+    },
+    "boat": {
+     "fileDuration": 720,
+     "speechStart": 158,
+     "speechEnd": 542
+    },
+    "bone": {
+     "fileDuration": 790,
+     "speechStart": 185,
+     "speechEnd": 607
+    },
+    "book": {
+     "fileDuration": 720,
+     "speechStart": 165,
+     "speechEnd": 491
+    },
+    "born": {
+     "fileDuration": 770,
+     "speechStart": 144,
+     "speechEnd": 583
+    },
+    "boss": {
+     "fileDuration": 940,
+     "speechStart": 164,
+     "speechEnd": 716
+    },
+    "bow": {
+     "fileDuration": 720,
+     "speechStart": 183,
+     "speechEnd": 609
+    },
+    "box": {
+     "fileDuration": 700,
+     "speechStart": 80,
+     "speechEnd": 602
+    },
+    "boy": {
+     "fileDuration": 770,
+     "speechStart": 180,
+     "speechEnd": 542
+    },
+    "boys": {
+     "fileDuration": 890,
+     "speechStart": 164,
+     "speechEnd": 658
+    },
+    "break": {
+     "fileDuration": 840,
+     "speechStart": 173,
+     "speechEnd": 654
+    },
+    "bring": {
+     "fileDuration": 740,
+     "speechStart": 165,
+     "speechEnd": 588
+    },
+    "buck": {
+     "fileDuration": 720,
+     "speechStart": 178,
+     "speechEnd": 494
+    },
+    "bud": {
+     "fileDuration": 670,
+     "speechStart": 181,
+     "speechEnd": 518
+    },
+    "bug": {
+     "fileDuration": 720,
+     "speechStart": 189,
+     "speechEnd": 509
+    },
+    "bun": {
+     "fileDuration": 720,
+     "speechStart": 187,
+     "speechEnd": 485
+    },
+    "burn": {
+     "fileDuration": 790,
+     "speechStart": 191,
+     "speechEnd": 621
+    },
+    "bus": {
+     "fileDuration": 790,
+     "speechStart": 158,
+     "speechEnd": 582
+    },
+    "but": {
+     "fileDuration": 550,
+     "speechStart": 94,
+     "speechEnd": 423
+    },
+    "butt": {
+     "fileDuration": 740,
+     "speechStart": 200,
+     "speechEnd": 533
+    },
+    "buzz": {
+     "fileDuration": 770,
+     "speechStart": 191,
+     "speechEnd": 605
+    },
+    "by": {
+     "fileDuration": 820,
+     "speechStart": 198,
+     "speechEnd": 596
+    },
+    "cab": {
+     "fileDuration": 840,
+     "speechStart": 165,
+     "speechEnd": 644
+    },
+    "cage": {
+     "fileDuration": 1010,
+     "speechStart": 187,
+     "speechEnd": 807
+    },
+    "cake": {
+     "fileDuration": 1850,
+     "speechStart": 710,
+     "speechEnd": 1145
+    },
+    "call": {
+     "fileDuration": 820,
+     "speechStart": 189,
+     "speechEnd": 592
+    },
+    "came": {
+     "fileDuration": 840,
+     "speechStart": 185,
+     "speechEnd": 689
+    },
+    "can": {
+     "fileDuration": 550,
+     "speechStart": 96,
+     "speechEnd": 457
+    },
+    "cap": {
+     "fileDuration": 790,
+     "speechStart": 198,
+     "speechEnd": 599
+    },
+    "cape": {
+     "fileDuration": 910,
+     "speechStart": 150,
+     "speechEnd": 421
+    },
+    "car": {
+     "fileDuration": 790,
+     "speechStart": 194,
+     "speechEnd": 627
+    },
+    "card": {
+     "fileDuration": 840,
+     "speechStart": 181,
+     "speechEnd": 661
+    },
+    "care": {
+     "fileDuration": 840,
+     "speechStart": 186,
+     "speechEnd": 676
+    },
+    "case": {
+     "fileDuration": 890,
+     "speechStart": 195,
+     "speechEnd": 667
+    },
+    "cash": {
+     "fileDuration": 1270,
+     "speechStart": 290,
+     "speechEnd": 889
+    },
+    "cat": {
+     "fileDuration": 840,
+     "speechStart": 182,
+     "speechEnd": 650
+    },
+    "catch": {
+     "fileDuration": 890,
+     "speechStart": 190,
+     "speechEnd": 679
+    },
+    "cell": {
+     "fileDuration": 790,
+     "speechStart": 140,
+     "speechEnd": 645
+    },
+    "chair": {
+     "fileDuration": 840,
+     "speechStart": 196,
+     "speechEnd": 700
+    },
+    "chance": {
+     "fileDuration": 940,
+     "speechStart": 144,
+     "speechEnd": 669
+    },
+    "change": {
+     "fileDuration": 980,
+     "speechStart": 153,
+     "speechEnd": 794
+    },
+    "charge": {
+     "fileDuration": 940,
+     "speechStart": 160,
+     "speechEnd": 747
+    },
+    "chat": {
+     "fileDuration": 820,
+     "speechStart": 162,
+     "speechEnd": 615
+    },
+    "check": {
+     "fileDuration": 770,
+     "speechStart": 149,
+     "speechEnd": 540
+    },
+    "chick": {
+     "fileDuration": 770,
+     "speechStart": 167,
+     "speechEnd": 545
+    },
+    "chief": {
+     "fileDuration": 790,
+     "speechStart": 161,
+     "speechEnd": 594
+    },
+    "child": {
+     "fileDuration": 890,
+     "speechStart": 150,
+     "speechEnd": 695
+    },
+    "chin": {
+     "fileDuration": 650,
+     "speechStart": 159,
+     "speechEnd": 543
+    },
+    "chip": {
+     "fileDuration": 770,
+     "speechStart": 174,
+     "speechEnd": 546
+    },
+    "chop": {
+     "fileDuration": 790,
+     "speechStart": 162,
+     "speechEnd": 596
+    },
+    "close": {
+     "fileDuration": 1010,
+     "speechStart": 195,
+     "speechEnd": 766
+    },
+    "code": {
+     "fileDuration": 790,
+     "speechStart": 184,
+     "speechEnd": 624
+    },
+    "cold": {
+     "fileDuration": 1060,
+     "speechStart": 187,
+     "speechEnd": 908
+    },
+    "cone": {
+     "fileDuration": 840,
+     "speechStart": 188,
+     "speechEnd": 664
+    },
+    "cool": {
+     "fileDuration": 770,
+     "speechStart": 178,
+     "speechEnd": 680
+    },
+    "cop": {
+     "fileDuration": 790,
+     "speechStart": 189,
+     "speechEnd": 567
+    },
+    "cope": {
+     "fileDuration": 740,
+     "speechStart": 118,
+     "speechEnd": 511
+    },
+    "core": {
+     "fileDuration": 940,
+     "speechStart": 186,
+     "speechEnd": 656
+    },
+    "cot": {
+     "fileDuration": 790,
+     "speechStart": 197,
+     "speechEnd": 631
+    },
+    "cough": {
+     "fileDuration": 740,
+     "speechStart": 194,
+     "speechEnd": 642
+    },
+    "could": {
+     "fileDuration": 1010,
+     "speechStart": 129,
+     "speechEnd": 509
+    },
+    "course": {
+     "fileDuration": 980,
+     "speechStart": 167,
+     "speechEnd": 760
+    },
+    "court": {
+     "fileDuration": 790,
+     "speechStart": 163,
+     "speechEnd": 610
+    },
+    "cow": {
+     "fileDuration": 790,
+     "speechStart": 164,
+     "speechEnd": 700
+    },
+    "cub": {
+     "fileDuration": 670,
+     "speechStart": 189,
+     "speechEnd": 557
+    },
+    "cube": {
+     "fileDuration": 740,
+     "speechStart": 182,
+     "speechEnd": 652
+    },
+    "cup": {
+     "fileDuration": 740,
+     "speechStart": 195,
+     "speechEnd": 529
+    },
+    "cure": {
+     "fileDuration": 980,
+     "speechStart": 156,
+     "speechEnd": 637
+    },
+    "cut": {
+     "fileDuration": 600,
+     "speechStart": 97,
+     "speechEnd": 465
+    },
+    "dad": {
+     "fileDuration": 790,
+     "speechStart": 180,
+     "speechEnd": 612
+    },
+    "dance": {
+     "fileDuration": 890,
+     "speechStart": 160,
+     "speechEnd": 693
+    },
+    "dare": {
+     "fileDuration": 770,
+     "speechStart": 180,
+     "speechEnd": 603
+    },
+    "date": {
+     "fileDuration": 770,
+     "speechStart": 182,
+     "speechEnd": 563
+    },
+    "day": {
+     "fileDuration": 720,
+     "speechStart": 186,
+     "speechEnd": 534
+    },
+    "days": {
+     "fileDuration": 890,
+     "speechStart": 162,
+     "speechEnd": 663
+    },
+    "dead": {
+     "fileDuration": 740,
+     "speechStart": 189,
+     "speechEnd": 542
+    },
+    "deal": {
+     "fileDuration": 770,
+     "speechStart": 160,
+     "speechEnd": 601
+    },
+    "dear": {
+     "fileDuration": 770,
+     "speechStart": 188,
+     "speechEnd": 619
+    },
+    "den": {
+     "fileDuration": 700,
+     "speechStart": 189,
+     "speechEnd": 501
+    },
+    "did": {
+     "fileDuration": 670,
+     "speechStart": 160,
+     "speechEnd": 470
+    },
+    "die": {
+     "fileDuration": 840,
+     "speechStart": 183,
+     "speechEnd": 636
+    },
+    "dig": {
+     "fileDuration": 720,
+     "speechStart": 196,
+     "speechEnd": 562
+    },
+    "dime": {
+     "fileDuration": 770,
+     "speechStart": 183,
+     "speechEnd": 630
+    },
+    "dine": {
+     "fileDuration": 840,
+     "speechStart": 184,
+     "speechEnd": 661
+    },
+    "dire": {
+     "fileDuration": 980,
+     "speechStart": 135,
+     "speechEnd": 628
+    },
+    "dish": {
+     "fileDuration": 790,
+     "speechStart": 185,
+     "speechEnd": 567
+    },
+    "do": {
+     "fileDuration": 720,
+     "speechStart": 183,
+     "speechEnd": 502
+    },
+    "does": {
+     "fileDuration": 820,
+     "speechStart": 182,
+     "speechEnd": 623
+    },
+    "dog": {
+     "fileDuration": 670,
+     "speechStart": 99,
+     "speechEnd": 581
+    },
+    "dome": {
+     "fileDuration": 980,
+     "speechStart": 100,
+     "speechEnd": 638
+    },
+    "door": {
+     "fileDuration": 790,
+     "speechStart": 189,
+     "speechEnd": 670
+    },
+    "dot": {
+     "fileDuration": 790,
+     "speechStart": 198,
+     "speechEnd": 556
+    },
+    "down": {
+     "fileDuration": 740,
+     "speechStart": 184,
+     "speechEnd": 640
+    },
+    "drink": {
+     "fileDuration": 790,
+     "speechStart": 142,
+     "speechEnd": 606
+    },
+    "dud": {
+     "fileDuration": 720,
+     "speechStart": 195,
+     "speechEnd": 518
+    },
+    "dude": {
+     "fileDuration": 790,
+     "speechStart": 190,
+     "speechEnd": 632
+    },
+    "dug": {
+     "fileDuration": 740,
+     "speechStart": 198,
+     "speechEnd": 544
+    },
+    "each": {
+     "fileDuration": 840,
+     "speechStart": 159,
+     "speechEnd": 644
+    },
+    "earth": {
+     "fileDuration": 790,
+     "speechStart": 175,
+     "speechEnd": 600
+    },
+    "eat": {
+     "fileDuration": 720,
+     "speechStart": 182,
+     "speechEnd": 548
+    },
+    "else": {
+     "fileDuration": 890,
+     "speechStart": 199,
+     "speechEnd": 680
+    },
+    "end": {
+     "fileDuration": 790,
+     "speechStart": 194,
+     "speechEnd": 601
+    },
+    "eve": {
+     "fileDuration": 790,
+     "speechStart": 192,
+     "speechEnd": 684
+    },
+    "face": {
+     "fileDuration": 890,
+     "speechStart": 72,
+     "speechEnd": 683
+    },
+    "fact": {
+     "fileDuration": 790,
+     "speechStart": 83,
+     "speechEnd": 607
+    },
+    "fad": {
+     "fileDuration": 790,
+     "speechStart": 87,
+     "speechEnd": 636
+    },
+    "fade": {
+     "fileDuration": 790,
+     "speechStart": 176,
+     "speechEnd": 579
+    },
+    "fair": {
+     "fileDuration": 770,
+     "speechStart": 31,
+     "speechEnd": 654
+    },
+    "fake": {
+     "fileDuration": 770,
+     "speechStart": 132,
+     "speechEnd": 562
+    },
+    "fall": {
+     "fileDuration": 790,
+     "speechStart": 65,
+     "speechEnd": 726
+    },
+    "fan": {
+     "fileDuration": 770,
+     "speechStart": 179,
+     "speechEnd": 623
+    },
+    "far": {
+     "fileDuration": 670,
+     "speechStart": 31,
+     "speechEnd": 522
+    },
+    "fast": {
+     "fileDuration": 940,
+     "speechStart": 114,
+     "speechEnd": 703
+    },
+    "fault": {
+     "fileDuration": 770,
+     "speechStart": 54,
+     "speechEnd": 527
+    },
+    "fear": {
+     "fileDuration": 670,
+     "speechStart": 82,
+     "speechEnd": 564
+    },
+    "fed": {
+     "fileDuration": 700,
+     "speechStart": 129,
+     "speechEnd": 507
+    },
+    "feed": {
+     "fileDuration": 790,
+     "speechStart": 111,
+     "speechEnd": 594
+    },
+    "feel": {
+     "fileDuration": 620,
+     "speechStart": 32,
+     "speechEnd": 620
+    },
+    "feet": {
+     "fileDuration": 770,
+     "speechStart": 72,
+     "speechEnd": 592
+    },
+    "fell": {
+     "fileDuration": 620,
+     "speechStart": 81,
+     "speechEnd": 514
+    },
+    "few": {
+     "fileDuration": 720,
+     "speechStart": 0,
+     "speechEnd": 638
+    },
+    "field": {
+     "fileDuration": 600,
+     "speechStart": 138,
+     "speechEnd": 477
+    },
+    "fight": {
+     "fileDuration": 770,
+     "speechStart": 103,
+     "speechEnd": 553
+    },
+    "fill": {
+     "fileDuration": 670,
+     "speechStart": 162,
+     "speechEnd": 551
+    },
+    "fin": {
+     "fileDuration": 620,
+     "speechStart": 175,
+     "speechEnd": 536
+    },
+    "find": {
+     "fileDuration": 840,
+     "speechStart": 143,
+     "speechEnd": 635
+    },
+    "fine": {
+     "fileDuration": 550,
+     "speechStart": 43,
+     "speechEnd": 471
+    },
+    "first": {
+     "fileDuration": 820,
+     "speechStart": 170,
+     "speechEnd": 505
+    },
+    "fish": {
+     "fileDuration": 1130,
+     "speechStart": 240,
+     "speechEnd": 680
+    },
+    "fit": {
+     "fileDuration": 720,
+     "speechStart": 60,
+     "speechEnd": 511
+    },
+    "five": {
+     "fileDuration": 770,
+     "speechStart": 0,
+     "speechEnd": 624
+    },
+    "fix": {
+     "fileDuration": 670,
+     "speechStart": 0,
+     "speechEnd": 568
+    },
+    "floor": {
+     "fileDuration": 840,
+     "speechStart": 154,
+     "speechEnd": 647
+    },
+    "fog": {
+     "fileDuration": 840,
+     "speechStart": 192,
+     "speechEnd": 665
+    },
+    "food": {
+     "fileDuration": 770,
+     "speechStart": 36,
+     "speechEnd": 587
+    },
+    "fool": {
+     "fileDuration": 620,
+     "speechStart": 0,
+     "speechEnd": 541
+    },
+    "foot": {
+     "fileDuration": 720,
+     "speechStart": 105,
+     "speechEnd": 485
+    },
+    "for": {
+     "fileDuration": 770,
+     "speechStart": 44,
+     "speechEnd": 569
+    },
+    "fought": {
+     "fileDuration": 770,
+     "speechStart": 43,
+     "speechEnd": 556
+    },
+    "found": {
+     "fileDuration": 790,
+     "speechStart": 148,
+     "speechEnd": 593
+    },
+    "fox": {
+     "fileDuration": 910,
+     "speechStart": 151,
+     "speechEnd": 703
+    },
+    "free": {
+     "fileDuration": 720,
+     "speechStart": 82,
+     "speechEnd": 559
+    },
+    "friend": {
+     "fileDuration": 770,
+     "speechStart": 134,
+     "speechEnd": 587
+    },
+    "fun": {
+     "fileDuration": 410,
+     "speechStart": 0,
+     "speechEnd": 410
+    },
+    "game": {
+     "fileDuration": 720,
+     "speechStart": 159,
+     "speechEnd": 619
+    },
+    "gap": {
+     "fileDuration": 770,
+     "speechStart": 186,
+     "speechEnd": 549
+    },
+    "gave": {
+     "fileDuration": 890,
+     "speechStart": 185,
+     "speechEnd": 722
+    },
+    "get": {
+     "fileDuration": 720,
+     "speechStart": 191,
+     "speechEnd": 523
+    },
+    "gets": {
+     "fileDuration": 940,
+     "speechStart": 188,
+     "speechEnd": 684
+    },
+    "girl": {
+     "fileDuration": 700,
+     "speechStart": 197,
+     "speechEnd": 548
+    },
+    "girls": {
+     "fileDuration": 890,
+     "speechStart": 167,
+     "speechEnd": 693
+    },
+    "go": {
+     "fileDuration": 770,
+     "speechStart": 189,
+     "speechEnd": 600
+    },
+    "gold": {
+     "fileDuration": 890,
+     "speechStart": 165,
+     "speechEnd": 657
+    },
+    "gone": {
+     "fileDuration": 770,
+     "speechStart": 193,
+     "speechEnd": 636
+    },
+    "good": {
+     "fileDuration": 720,
+     "speechStart": 197,
+     "speechEnd": 550
+    },
+    "got": {
+     "fileDuration": 580,
+     "speechStart": 81,
+     "speechEnd": 441
+    },
+    "great": {
+     "fileDuration": 790,
+     "speechStart": 190,
+     "speechEnd": 598
+    },
+    "group": {
+     "fileDuration": 790,
+     "speechStart": 185,
+     "speechEnd": 600
+    },
+    "guard": {
+     "fileDuration": 840,
+     "speechStart": 186,
+     "speechEnd": 650
+    },
+    "guess": {
+     "fileDuration": 890,
+     "speechStart": 200,
+     "speechEnd": 681
+    },
+    "guy": {
+     "fileDuration": 770,
+     "speechStart": 190,
+     "speechEnd": 580
+    },
+    "ha": {
+     "fileDuration": 600,
+     "speechStart": 110,
+     "speechEnd": 431
+    },
+    "had": {
+     "fileDuration": 770,
+     "speechStart": 125,
+     "speechEnd": 550
+    },
+    "hair": {
+     "fileDuration": 770,
+     "speechStart": 114,
+     "speechEnd": 606
+    },
+    "hall": {
+     "fileDuration": 720,
+     "speechStart": 144,
+     "speechEnd": 558
+    },
+    "hand": {
+     "fileDuration": 890,
+     "speechStart": 116,
+     "speechEnd": 683
+    },
+    "hands": {
+     "fileDuration": 980,
+     "speechStart": 125,
+     "speechEnd": 759
+    },
+    "hang": {
+     "fileDuration": 790,
+     "speechStart": 84,
+     "speechEnd": 682
+    },
+    "hard": {
+     "fileDuration": 840,
+     "speechStart": 117,
+     "speechEnd": 647
+    },
+    "has": {
+     "fileDuration": 840,
+     "speechStart": 108,
+     "speechEnd": 659
+    },
+    "hat": {
+     "fileDuration": 770,
+     "speechStart": 132,
+     "speechEnd": 544
+    },
+    "hate": {
+     "fileDuration": 770,
+     "speechStart": 137,
+     "speechEnd": 569
+    },
+    "have": {
+     "fileDuration": 700,
+     "speechStart": 143,
+     "speechEnd": 559
+    },
+    "he": {
+     "fileDuration": 670,
+     "speechStart": 98,
+     "speechEnd": 489
+    },
+    "head": {
+     "fileDuration": 650,
+     "speechStart": 113,
+     "speechEnd": 503
+    },
+    "hear": {
+     "fileDuration": 720,
+     "speechStart": 80,
+     "speechEnd": 530
+    },
+    "heard": {
+     "fileDuration": 770,
+     "speechStart": 79,
+     "speechEnd": 572
+    },
+    "heat": {
+     "fileDuration": 720,
+     "speechStart": 98,
+     "speechEnd": 521
+    },
+    "help": {
+     "fileDuration": 720,
+     "speechStart": 96,
+     "speechEnd": 519
+    },
+    "hen": {
+     "fileDuration": 650,
+     "speechStart": 66,
+     "speechEnd": 493
+    },
+    "her": {
+     "fileDuration": 700,
+     "speechStart": 128,
+     "speechEnd": 490
+    },
+    "here": {
+     "fileDuration": 720,
+     "speechStart": 90,
+     "speechEnd": 561
+    },
+    "hey": {
+     "fileDuration": 620,
+     "speechStart": 120,
+     "speechEnd": 466
+    },
+    "hi": {
+     "fileDuration": 720,
+     "speechStart": 134,
+     "speechEnd": 514
+    },
+    "hide": {
+     "fileDuration": 770,
+     "speechStart": 138,
+     "speechEnd": 549
+    },
+    "high": {
+     "fileDuration": 770,
+     "speechStart": 112,
+     "speechEnd": 579
+    },
+    "him": {
+     "fileDuration": 720,
+     "speechStart": 140,
+     "speechEnd": 486
+    },
+    "hire": {
+     "fileDuration": 840,
+     "speechStart": 95,
+     "speechEnd": 594
+    },
+    "his": {
+     "fileDuration": 770,
+     "speechStart": 84,
+     "speechEnd": 548
+    },
+    "hit": {
+     "fileDuration": 480,
+     "speechStart": 43,
+     "speechEnd": 362
+    },
+    "hog": {
+     "fileDuration": 820,
+     "speechStart": 170,
+     "speechEnd": 615
+    },
+    "hold": {
+     "fileDuration": 700,
+     "speechStart": 55,
+     "speechEnd": 516
+    },
+    "hole": {
+     "fileDuration": 720,
+     "speechStart": 121,
+     "speechEnd": 570
+    },
+    "home": {
+     "fileDuration": 650,
+     "speechStart": 129,
+     "speechEnd": 524
+    },
+    "hop": {
+     "fileDuration": 740,
+     "speechStart": 160,
+     "speechEnd": 523
+    },
+    "hope": {
+     "fileDuration": 500,
+     "speechStart": 0,
+     "speechEnd": 394
+    },
+    "hot": {
+     "fileDuration": 500,
+     "speechStart": 0,
+     "speechEnd": 405
+    },
+    "house": {
+     "fileDuration": 820,
+     "speechStart": 134,
+     "speechEnd": 631
+    },
+    "how": {
+     "fileDuration": 770,
+     "speechStart": 146,
+     "speechEnd": 620
+    },
+    "hug": {
+     "fileDuration": 700,
+     "speechStart": 120,
+     "speechEnd": 512
+    },
+    "hurt": {
+     "fileDuration": 720,
+     "speechStart": 80,
+     "speechEnd": 511
+    },
+    "hush": {
+     "fileDuration": 840,
+     "speechStart": 149,
+     "speechEnd": 620
+    },
+    "hut": {
+     "fileDuration": 720,
+     "speechStart": 152,
+     "speechEnd": 489
+    },
+    "i": {
+     "fileDuration": 790,
+     "speechStart": 180,
+     "speechEnd": 587
+    },
+    "if": {
+     "fileDuration": 600,
+     "speechStart": 186,
+     "speechEnd": 520
+    },
+    "in": {
+     "fileDuration": 2110,
+     "speechStart": 774,
+     "speechEnd": 1178
+    },
+    "is": {
+     "fileDuration": 1870,
+     "speechStart": 670,
+     "speechEnd": 1151
+    },
+    "it": {
+     "fileDuration": 1850,
+     "speechStart": 855,
+     "speechEnd": 1184
+    },
+    "job": {
+     "fileDuration": 940,
+     "speechStart": 161,
+     "speechEnd": 705
+    },
+    "jog": {
+     "fileDuration": 910,
+     "speechStart": 171,
+     "speechEnd": 713
+    },
+    "just": {
+     "fileDuration": 840,
+     "speechStart": 173,
+     "speechEnd": 644
+    },
+    "keep": {
+     "fileDuration": 790,
+     "speechStart": 184,
+     "speechEnd": 590
+    },
+    "key": {
+     "fileDuration": 790,
+     "speechStart": 178,
+     "speechEnd": 587
+    },
+    "keys": {
+     "fileDuration": 940,
+     "speechStart": 188,
+     "speechEnd": 739
+    },
+    "kick": {
+     "fileDuration": 1010,
+     "speechStart": 281,
+     "speechEnd": 690
+    },
+    "kid": {
+     "fileDuration": 720,
+     "speechStart": 175,
+     "speechEnd": 514
+    },
+    "kids": {
+     "fileDuration": 890,
+     "speechStart": 159,
+     "speechEnd": 644
+    },
+    "kind": {
+     "fileDuration": 910,
+     "speechStart": 179,
+     "speechEnd": 708
+    },
+    "king": {
+     "fileDuration": 770,
+     "speechStart": 182,
+     "speechEnd": 604
+    },
+    "kiss": {
+     "fileDuration": 840,
+     "speechStart": 197,
+     "speechEnd": 627
+    },
+    "kit": {
+     "fileDuration": 770,
+     "speechStart": 194,
+     "speechEnd": 551
+    },
+    "kite": {
+     "fileDuration": 790,
+     "speechStart": 183,
+     "speechEnd": 599
+    },
+    "knees": {
+     "fileDuration": 980,
+     "speechStart": 168,
+     "speechEnd": 763
+    },
+    "knew": {
+     "fileDuration": 740,
+     "speechStart": 187,
+     "speechEnd": 640
+    },
+    "knight": {
+     "fileDuration": 840,
+     "speechStart": 154,
+     "speechEnd": 634
+    },
+    "knock": {
+     "fileDuration": 840,
+     "speechStart": 179,
+     "speechEnd": 647
+    },
+    "know": {
+     "fileDuration": 790,
+     "speechStart": 187,
+     "speechEnd": 666
+    },
+    "knows": {
+     "fileDuration": 910,
+     "speechStart": 168,
+     "speechEnd": 698
+    },
+    "lack": {
+     "fileDuration": 860,
+     "speechStart": 182,
+     "speechEnd": 682
+    },
+    "lake": {
+     "fileDuration": 790,
+     "speechStart": 183,
+     "speechEnd": 583
+    },
+    "lane": {
+     "fileDuration": 1060,
+     "speechStart": 171,
+     "speechEnd": 722
+    },
+    "lap": {
+     "fileDuration": 770,
+     "speechStart": 176,
+     "speechEnd": 539
+    },
+    "last": {
+     "fileDuration": 940,
+     "speechStart": 161,
+     "speechEnd": 741
+    },
+    "late": {
+     "fileDuration": 840,
+     "speechStart": 163,
+     "speechEnd": 648
+    },
+    "laugh": {
+     "fileDuration": 770,
+     "speechStart": 161,
+     "speechEnd": 694
+    },
+    "launch": {
+     "fileDuration": 940,
+     "speechStart": 153,
+     "speechEnd": 708
+    },
+    "law": {
+     "fileDuration": 840,
+     "speechStart": 159,
+     "speechEnd": 612
+    },
+    "lay": {
+     "fileDuration": 840,
+     "speechStart": 170,
+     "speechEnd": 637
+    },
+    "lead": {
+     "fileDuration": 840,
+     "speechStart": 126,
+     "speechEnd": 671
+    },
+    "learn": {
+     "fileDuration": 840,
+     "speechStart": 164,
+     "speechEnd": 644
+    },
+    "least": {
+     "fileDuration": 890,
+     "speechStart": 167,
+     "speechEnd": 725
+    },
+    "leave": {
+     "fileDuration": 890,
+     "speechStart": 169,
+     "speechEnd": 718
+    },
+    "led": {
+     "fileDuration": 740,
+     "speechStart": 176,
+     "speechEnd": 597
+    },
+    "left": {
+     "fileDuration": 840,
+     "speechStart": 152,
+     "speechEnd": 643
+    },
+    "leg": {
+     "fileDuration": 770,
+     "speechStart": 129,
+     "speechEnd": 565
+    },
+    "less": {
+     "fileDuration": 840,
+     "speechStart": 152,
+     "speechEnd": 638
+    },
+    "let": {
+     "fileDuration": 770,
+     "speechStart": 131,
+     "speechEnd": 575
+    },
+    "lick": {
+     "fileDuration": 1150,
+     "speechStart": 217,
+     "speechEnd": 656
+    },
+    "lie": {
+     "fileDuration": 790,
+     "speechStart": 158,
+     "speechEnd": 606
+    },
+    "life": {
+     "fileDuration": 600,
+     "speechStart": 151,
+     "speechEnd": 600
+    },
+    "light": {
+     "fileDuration": 790,
+     "speechStart": 166,
+     "speechEnd": 631
+    },
+    "like": {
+     "fileDuration": 770,
+     "speechStart": 159,
+     "speechEnd": 587
+    },
+    "lime": {
+     "fileDuration": 980,
+     "speechStart": 182,
+     "speechEnd": 781
+    },
+    "line": {
+     "fileDuration": 770,
+     "speechStart": 152,
+     "speechEnd": 623
+    },
+    "list": {
+     "fileDuration": 840,
+     "speechStart": 106,
+     "speechEnd": 637
+    },
+    "live": {
+     "fileDuration": 790,
+     "speechStart": 168,
+     "speechEnd": 649
+    },
+    "lock": {
+     "fileDuration": 790,
+     "speechStart": 158,
+     "speechEnd": 615
+    },
+    "log": {
+     "fileDuration": 790,
+     "speechStart": 180,
+     "speechEnd": 594
+    },
+    "long": {
+     "fileDuration": 890,
+     "speechStart": 152,
+     "speechEnd": 735
+    },
+    "look": {
+     "fileDuration": 720,
+     "speechStart": 194,
+     "speechEnd": 488
+    },
+    "looks": {
+     "fileDuration": 840,
+     "speechStart": 174,
+     "speechEnd": 645
+    },
+    "lord": {
+     "fileDuration": 790,
+     "speechStart": 142,
+     "speechEnd": 592
+    },
+    "lost": {
+     "fileDuration": 980,
+     "speechStart": 163,
+     "speechEnd": 799
+    },
+    "lot": {
+     "fileDuration": 670,
+     "speechStart": 60,
+     "speechEnd": 603
+    },
+    "low": {
+     "fileDuration": 770,
+     "speechStart": 148,
+     "speechEnd": 638
+    },
+    "luck": {
+     "fileDuration": 1270,
+     "speechStart": 337,
+     "speechEnd": 775
+    },
+    "ma": {
+     "fileDuration": 840,
+     "speechStart": 186,
+     "speechEnd": 661
+    },
+    "mad": {
+     "fileDuration": 620,
+     "speechStart": 59,
+     "speechEnd": 550
+    },
+    "made": {
+     "fileDuration": 740,
+     "speechStart": 75,
+     "speechEnd": 654
+    },
+    "make": {
+     "fileDuration": 620,
+     "speechStart": 84,
+     "speechEnd": 543
+    },
+    "man": {
+     "fileDuration": 580,
+     "speechStart": 80,
+     "speechEnd": 445
+    },
+    "map": {
+     "fileDuration": 820,
+     "speechStart": 173,
+     "speechEnd": 618
+    },
+    "mat": {
+     "fileDuration": 840,
+     "speechStart": 170,
+     "speechEnd": 674
+    },
+    "match": {
+     "fileDuration": 840,
+     "speechStart": 136,
+     "speechEnd": 631
+    },
+    "matt": {
+     "fileDuration": 790,
+     "speechStart": 168,
+     "speechEnd": 585
+    },
+    "may": {
+     "fileDuration": 770,
+     "speechStart": 192,
+     "speechEnd": 574
+    },
+    "me": {
+     "fileDuration": 740,
+     "speechStart": 181,
+     "speechEnd": 559
+    },
+    "mean": {
+     "fileDuration": 840,
+     "speechStart": 178,
+     "speechEnd": 675
+    },
+    "means": {
+     "fileDuration": 940,
+     "speechStart": 154,
+     "speechEnd": 704
+    },
+    "meat": {
+     "fileDuration": 890,
+     "speechStart": 189,
+     "speechEnd": 696
+    },
+    "meet": {
+     "fileDuration": 840,
+     "speechStart": 151,
+     "speechEnd": 628
+    },
+    "men": {
+     "fileDuration": 650,
+     "speechStart": 85,
+     "speechEnd": 572
+    },
+    "mess": {
+     "fileDuration": 890,
+     "speechStart": 131,
+     "speechEnd": 689
+    },
+    "met": {
+     "fileDuration": 840,
+     "speechStart": 182,
+     "speechEnd": 612
+    },
+    "might": {
+     "fileDuration": 770,
+     "speechStart": 185,
+     "speechEnd": 585
+    },
+    "mile": {
+     "fileDuration": 1100,
+     "speechStart": 185,
+     "speechEnd": 641
+    },
+    "mind": {
+     "fileDuration": 910,
+     "speechStart": 168,
+     "speechEnd": 714
+    },
+    "mine": {
+     "fileDuration": 600,
+     "speechStart": 69,
+     "speechEnd": 600
+    },
+    "miss": {
+     "fileDuration": 940,
+     "speechStart": 171,
+     "speechEnd": 740
+    },
+    "mix": {
+     "fileDuration": 860,
+     "speechStart": 183,
+     "speechEnd": 674
+    },
+    "mode": {
+     "fileDuration": 910,
+     "speechStart": 105,
+     "speechEnd": 611
+    },
+    "mole": {
+     "fileDuration": 980,
+     "speechStart": 172,
+     "speechEnd": 693
+    },
+    "mom": {
+     "fileDuration": 890,
+     "speechStart": 158,
+     "speechEnd": 720
+    },
+    "moon": {
+     "fileDuration": 840,
+     "speechStart": 155,
+     "speechEnd": 682
+    },
+    "mop": {
+     "fileDuration": 820,
+     "speechStart": 170,
+     "speechEnd": 595
+    },
+    "mope": {
+     "fileDuration": 840,
+     "speechStart": 179,
+     "speechEnd": 472
+    },
+    "more": {
+     "fileDuration": 1080,
+     "speechStart": 155,
+     "speechEnd": 668
+    },
+    "much": {
+     "fileDuration": 890,
+     "speechStart": 157,
+     "speechEnd": 681
+    },
+    "mug": {
+     "fileDuration": 820,
+     "speechStart": 177,
+     "speechEnd": 634
+    },
+    "mush": {
+     "fileDuration": 790,
+     "speechStart": 176,
+     "speechEnd": 583
+    },
+    "must": {
+     "fileDuration": 890,
+     "speechStart": 148,
+     "speechEnd": 681
+    },
+    "name": {
+     "fileDuration": 840,
+     "speechStart": 180,
+     "speechEnd": 662
+    },
+    "nap": {
+     "fileDuration": 820,
+     "speechStart": 184,
+     "speechEnd": 615
+    },
+    "near": {
+     "fileDuration": 840,
+     "speechStart": 163,
+     "speechEnd": 675
+    },
+    "need": {
+     "fileDuration": 840,
+     "speechStart": 170,
+     "speechEnd": 652
+    },
+    "new": {
+     "fileDuration": 790,
+     "speechStart": 173,
+     "speechEnd": 642
+    },
+    "news": {
+     "fileDuration": 940,
+     "speechStart": 189,
+     "speechEnd": 736
+    },
+    "next": {
+     "fileDuration": 940,
+     "speechStart": 143,
+     "speechEnd": 770
+    },
+    "nice": {
+     "fileDuration": 980,
+     "speechStart": 166,
+     "speechEnd": 799
+    },
+    "night": {
+     "fileDuration": 820,
+     "speechStart": 187,
+     "speechEnd": 650
+    },
+    "nine": {
+     "fileDuration": 890,
+     "speechStart": 160,
+     "speechEnd": 753
+    },
+    "no": {
+     "fileDuration": 820,
+     "speechStart": 185,
+     "speechEnd": 704
+    },
+    "not": {
+     "fileDuration": 840,
+     "speechStart": 183,
+     "speechEnd": 652
+    },
+    "note": {
+     "fileDuration": 890,
+     "speechStart": 180,
+     "speechEnd": 666
+    },
+    "now": {
+     "fileDuration": 720,
+     "speechStart": 180,
+     "speechEnd": 585
+    },
+    "nut": {
+     "fileDuration": 790,
+     "speechStart": 170,
+     "speechEnd": 617
+    },
+    "of": {
+     "fileDuration": 740,
+     "speechStart": 184,
+     "speechEnd": 521
+    },
+    "off": {
+     "fileDuration": 720,
+     "speechStart": 183,
+     "speechEnd": 616
+    },
+    "old": {
+     "fileDuration": 840,
+     "speechStart": 156,
+     "speechEnd": 668
+    },
+    "on": {
+     "fileDuration": 840,
+     "speechStart": 193,
+     "speechEnd": 632
+    },
+    "one": {
+     "fileDuration": 700,
+     "speechStart": 155,
+     "speechEnd": 524
+    },
+    "or": {
+     "fileDuration": 720,
+     "speechStart": 120,
+     "speechEnd": 525
+    },
+    "ought": {
+     "fileDuration": 770,
+     "speechStart": 179,
+     "speechEnd": 563
+    },
+    "out": {
+     "fileDuration": 790,
+     "speechStart": 198,
+     "speechEnd": 599
+    },
+    "own": {
+     "fileDuration": 790,
+     "speechStart": 185,
+     "speechEnd": 633
+    },
+    "pack": {
+     "fileDuration": 790,
+     "speechStart": 199,
+     "speechEnd": 567
+    },
+    "pain": {
+     "fileDuration": 890,
+     "speechStart": 186,
+     "speechEnd": 725
+    },
+    "pal": {
+     "fileDuration": 840,
+     "speechStart": 168,
+     "speechEnd": 679
+    },
+    "pan": {
+     "fileDuration": 770,
+     "speechStart": 188,
+     "speechEnd": 597
+    },
+    "part": {
+     "fileDuration": 790,
+     "speechStart": 191,
+     "speechEnd": 581
+    },
+    "pass": {
+     "fileDuration": 1010,
+     "speechStart": 200,
+     "speechEnd": 792
+    },
+    "past": {
+     "fileDuration": 980,
+     "speechStart": 198,
+     "speechEnd": 758
+    },
+    "pat": {
+     "fileDuration": 790,
+     "speechStart": 185,
+     "speechEnd": 581
+    },
+    "pay": {
+     "fileDuration": 770,
+     "speechStart": 192,
+     "speechEnd": 562
+    },
+    "peace": {
+     "fileDuration": 910,
+     "speechStart": 188,
+     "speechEnd": 694
+    },
+    "pen": {
+     "fileDuration": 670,
+     "speechStart": 189,
+     "speechEnd": 565
+    },
+    "pet": {
+     "fileDuration": 720,
+     "speechStart": 163,
+     "speechEnd": 490
+    },
+    "pete": {
+     "fileDuration": 720,
+     "speechStart": 175,
+     "speechEnd": 497
+    },
+    "phone": {
+     "fileDuration": 670,
+     "speechStart": 141,
+     "speechEnd": 584
+    },
+    "pick": {
+     "fileDuration": 580,
+     "speechStart": 88,
+     "speechEnd": 462
+    },
+    "piece": {
+     "fileDuration": 910,
+     "speechStart": 180,
+     "speechEnd": 691
+    },
+    "pig": {
+     "fileDuration": 790,
+     "speechStart": 195,
+     "speechEnd": 636
+    },
+    "pin": {
+     "fileDuration": 670,
+     "speechStart": 194,
+     "speechEnd": 581
+    },
+    "pine": {
+     "fileDuration": 910,
+     "speechStart": 196,
+     "speechEnd": 753
+    },
+    "pit": {
+     "fileDuration": 720,
+     "speechStart": 185,
+     "speechEnd": 508
+    },
+    "place": {
+     "fileDuration": 890,
+     "speechStart": 182,
+     "speechEnd": 687
+    },
+    "play": {
+     "fileDuration": 770,
+     "speechStart": 162,
+     "speechEnd": 536
+    },
+    "please": {
+     "fileDuration": 980,
+     "speechStart": 174,
+     "speechEnd": 764
+    },
+    "point": {
+     "fileDuration": 790,
+     "speechStart": 175,
+     "speechEnd": 606
+    },
+    "pop": {
+     "fileDuration": 770,
+     "speechStart": 183,
+     "speechEnd": 547
+    },
+    "pot": {
+     "fileDuration": 790,
+     "speechStart": 192,
+     "speechEnd": 445
+    },
+    "pup": {
+     "fileDuration": 720,
+     "speechStart": 185,
+     "speechEnd": 499
+    },
+    "puts": {
+     "fileDuration": 840,
+     "speechStart": 174,
+     "speechEnd": 641
+    },
+    "quick": {
+     "fileDuration": 600,
+     "speechStart": 98,
+     "speechEnd": 512
+    },
+    "quit": {
+     "fileDuration": 790,
+     "speechStart": 189,
+     "speechEnd": 590
+    },
+    "quite": {
+     "fileDuration": 890,
+     "speechStart": 190,
+     "speechEnd": 685
+    },
+    "race": {
+     "fileDuration": 960,
+     "speechStart": 134,
+     "speechEnd": 743
+    },
+    "rack": {
+     "fileDuration": 790,
+     "speechStart": 181,
+     "speechEnd": 599
+    },
+    "ran": {
+     "fileDuration": 770,
+     "speechStart": 178,
+     "speechEnd": 651
+    },
+    "rat": {
+     "fileDuration": 840,
+     "speechStart": 190,
+     "speechEnd": 650
+    },
+    "ray": {
+     "fileDuration": 790,
+     "speechStart": 155,
+     "speechEnd": 656
+    },
+    "reach": {
+     "fileDuration": 890,
+     "speechStart": 147,
+     "speechEnd": 660
+    },
+    "read": {
+     "fileDuration": 820,
+     "speechStart": 171,
+     "speechEnd": 657
+    },
+    "real": {
+     "fileDuration": 770,
+     "speechStart": 179,
+     "speechEnd": 679
+    },
+    "red": {
+     "fileDuration": 410,
+     "speechStart": 72,
+     "speechEnd": 333
+    },
+    "rest": {
+     "fileDuration": 790,
+     "speechStart": 181,
+     "speechEnd": 624
+    },
+    "rice": {
+     "fileDuration": 860,
+     "speechStart": 87,
+     "speechEnd": 626
+    },
+    "rich": {
+     "fileDuration": 790,
+     "speechStart": 137,
+     "speechEnd": 576
+    },
+    "rid": {
+     "fileDuration": 720,
+     "speechStart": 162,
+     "speechEnd": 522
+    },
+    "ride": {
+     "fileDuration": 600,
+     "speechStart": 83,
+     "speechEnd": 600
+    },
+    "right": {
+     "fileDuration": 790,
+     "speechStart": 165,
+     "speechEnd": 588
+    },
+    "ring": {
+     "fileDuration": 770,
+     "speechStart": 181,
+     "speechEnd": 645
+    },
+    "ripe": {
+     "fileDuration": 960,
+     "speechStart": 145,
+     "speechEnd": 633
+    },
+    "road": {
+     "fileDuration": 840,
+     "speechStart": 166,
+     "speechEnd": 677
+    },
+    "rob": {
+     "fileDuration": 820,
+     "speechStart": 175,
+     "speechEnd": 627
+    },
+    "robe": {
+     "fileDuration": 770,
+     "speechStart": 180,
+     "speechEnd": 684
+    },
+    "rock": {
+     "fileDuration": 840,
+     "speechStart": 162,
+     "speechEnd": 642
+    },
+    "rod": {
+     "fileDuration": 790,
+     "speechStart": 158,
+     "speechEnd": 637
+    },
+    "rode": {
+     "fileDuration": 740,
+     "speechStart": 111,
+     "speechEnd": 599
+    },
+    "roll": {
+     "fileDuration": 790,
+     "speechStart": 164,
+     "speechEnd": 644
+    },
+    "room": {
+     "fileDuration": 790,
+     "speechStart": 174,
+     "speechEnd": 656
+    },
+    "rope": {
+     "fileDuration": 910,
+     "speechStart": 187,
+     "speechEnd": 515
+    },
+    "round": {
+     "fileDuration": 790,
+     "speechStart": 160,
+     "speechEnd": 617
+    },
+    "route": {
+     "fileDuration": 890,
+     "speechStart": 181,
+     "speechEnd": 707
+    },
+    "rug": {
+     "fileDuration": 790,
+     "speechStart": 178,
+     "speechEnd": 584
+    },
+    "rule": {
+     "fileDuration": 890,
+     "speechStart": 134,
+     "speechEnd": 582
+    },
+    "run": {
+     "fileDuration": 650,
+     "speechStart": 75,
+     "speechEnd": 578
+    },
+    "rush": {
+     "fileDuration": 890,
+     "speechStart": 182,
+     "speechEnd": 683
+    },
+    "sack": {
+     "fileDuration": 840,
+     "speechStart": 146,
+     "speechEnd": 627
+    },
+    "sad": {
+     "fileDuration": 1390,
+     "speechStart": 330,
+     "speechEnd": 954
+    },
+    "safe": {
+     "fileDuration": 1850,
+     "speechStart": 691,
+     "speechEnd": 1217
+    },
+    "sage": {
+     "fileDuration": 2140,
+     "speechStart": 873,
+     "speechEnd": 1536
+    },
+    "said": {
+     "fileDuration": 790,
+     "speechStart": 149,
+     "speechEnd": 620
+    },
+    "sake": {
+     "fileDuration": 1850,
+     "speechStart": 539,
+     "speechEnd": 1081
+    },
+    "sale": {
+     "fileDuration": 1850,
+     "speechStart": 650,
+     "speechEnd": 1167
+    },
+    "same": {
+     "fileDuration": 840,
+     "speechStart": 141,
+     "speechEnd": 687
+    },
+    "sat": {
+     "fileDuration": 840,
+     "speechStart": 93,
+     "speechEnd": 664
+    },
+    "save": {
+     "fileDuration": 940,
+     "speechStart": 125,
+     "speechEnd": 777
+    },
+    "saw": {
+     "fileDuration": 940,
+     "speechStart": 157,
+     "speechEnd": 742
+    },
+    "say": {
+     "fileDuration": 820,
+     "speechStart": 141,
+     "speechEnd": 609
+    },
+    "school": {
+     "fileDuration": 890,
+     "speechStart": 131,
+     "speechEnd": 692
+    },
+    "sea": {
+     "fileDuration": 840,
+     "speechStart": 114,
+     "speechEnd": 654
+    },
+    "seat": {
+     "fileDuration": 790,
+     "speechStart": 116,
+     "speechEnd": 625
+    },
+    "see": {
+     "fileDuration": 840,
+     "speechStart": 159,
+     "speechEnd": 668
+    },
+    "seem": {
+     "fileDuration": 890,
+     "speechStart": 132,
+     "speechEnd": 691
+    },
+    "seen": {
+     "fileDuration": 940,
+     "speechStart": 157,
+     "speechEnd": 751
+    },
+    "sell": {
+     "fileDuration": 790,
+     "speechStart": 146,
+     "speechEnd": 636
+    },
+    "send": {
+     "fileDuration": 890,
+     "speechStart": 137,
+     "speechEnd": 678
+    },
+    "sent": {
+     "fileDuration": 890,
+     "speechStart": 113,
+     "speechEnd": 664
+    },
+    "set": {
+     "fileDuration": 840,
+     "speechStart": 112,
+     "speechEnd": 633
+    },
+    "shake": {
+     "fileDuration": 890,
+     "speechStart": 117,
+     "speechEnd": 713
+    },
+    "shape": {
+     "fileDuration": 1220,
+     "speechStart": 241,
+     "speechEnd": 724
+    },
+    "share": {
+     "fileDuration": 940,
+     "speechStart": 155,
+     "speechEnd": 751
+    },
+    "she": {
+     "fileDuration": 770,
+     "speechStart": 135,
+     "speechEnd": 623
+    },
+    "shine": {
+     "fileDuration": 940,
+     "speechStart": 114,
+     "speechEnd": 742
+    },
+    "ship": {
+     "fileDuration": 1300,
+     "speechStart": 276,
+     "speechEnd": 755
+    },
+    "shock": {
+     "fileDuration": 1220,
+     "speechStart": 264,
+     "speechEnd": 865
+    },
+    "shoot": {
+     "fileDuration": 840,
+     "speechStart": 99,
+     "speechEnd": 667
+    },
+    "shop": {
+     "fileDuration": 890,
+     "speechStart": 135,
+     "speechEnd": 675
+    },
+    "short": {
+     "fileDuration": 890,
+     "speechStart": 110,
+     "speechEnd": 684
+    },
+    "shot": {
+     "fileDuration": 700,
+     "speechStart": 0,
+     "speechEnd": 595
+    },
+    "should": {
+     "fileDuration": 820,
+     "speechStart": 93,
+     "speechEnd": 588
+    },
+    "show": {
+     "fileDuration": 790,
+     "speechStart": 156,
+     "speechEnd": 656
+    },
+    "shut": {
+     "fileDuration": 650,
+     "speechStart": 48,
+     "speechEnd": 535
+    },
+    "sick": {
+     "fileDuration": 1420,
+     "speechStart": 385,
+     "speechEnd": 915
+    },
+    "side": {
+     "fileDuration": 700,
+     "speechStart": 42,
+     "speechEnd": 576
+    },
+    "sight": {
+     "fileDuration": 840,
+     "speechStart": 118,
+     "speechEnd": 664
+    },
+    "since": {
+     "fileDuration": 980,
+     "speechStart": 144,
+     "speechEnd": 761
+    },
+    "sing": {
+     "fileDuration": 860,
+     "speechStart": 157,
+     "speechEnd": 746
+    },
+    "sir": {
+     "fileDuration": 860,
+     "speechStart": 150,
+     "speechEnd": 673
+    },
+    "sit": {
+     "fileDuration": 2090,
+     "speechStart": 740,
+     "speechEnd": 1273
+    },
+    "six": {
+     "fileDuration": 790,
+     "speechStart": 49,
+     "speechEnd": 676
+    },
+    "sleep": {
+     "fileDuration": 890,
+     "speechStart": 113,
+     "speechEnd": 671
+    },
+    "so": {
+     "fileDuration": 820,
+     "speechStart": 144,
+     "speechEnd": 711
+    },
+    "sold": {
+     "fileDuration": 1010,
+     "speechStart": 140,
+     "speechEnd": 788
+    },
+    "song": {
+     "fileDuration": 890,
+     "speechStart": 130,
+     "speechEnd": 770
+    },
+    "songs": {
+     "fileDuration": 1030,
+     "speechStart": 131,
+     "speechEnd": 829
+    },
+    "soon": {
+     "fileDuration": 910,
+     "speechStart": 138,
+     "speechEnd": 703
+    },
+    "sort": {
+     "fileDuration": 840,
+     "speechStart": 74,
+     "speechEnd": 650
+    },
+    "sound": {
+     "fileDuration": 980,
+     "speechStart": 117,
+     "speechEnd": 758
+    },
+    "soup": {
+     "fileDuration": 840,
+     "speechStart": 100,
+     "speechEnd": 643
+    },
+    "stack": {
+     "fileDuration": 1320,
+     "speechStart": 159,
+     "speechEnd": 837
+    },
+    "staff": {
+     "fileDuration": 890,
+     "speechStart": 128,
+     "speechEnd": 745
+    },
+    "stand": {
+     "fileDuration": 980,
+     "speechStart": 153,
+     "speechEnd": 774
+    },
+    "star": {
+     "fileDuration": 890,
+     "speechStart": 135,
+     "speechEnd": 709
+    },
+    "start": {
+     "fileDuration": 940,
+     "speechStart": 156,
+     "speechEnd": 724
+    },
+    "stay": {
+     "fileDuration": 890,
+     "speechStart": 130,
+     "speechEnd": 716
+    },
+    "still": {
+     "fileDuration": 940,
+     "speechStart": 123,
+     "speechEnd": 766
+    },
+    "sting": {
+     "fileDuration": 1540,
+     "speechStart": 352,
+     "speechEnd": 999
+    },
+    "stop": {
+     "fileDuration": 940,
+     "speechStart": 104,
+     "speechEnd": 704
+    },
+    "store": {
+     "fileDuration": 940,
+     "speechStart": 110,
+     "speechEnd": 701
+    },
+    "straight": {
+     "fileDuration": 960,
+     "speechStart": 152,
+     "speechEnd": 732
+    },
+    "stuff": {
+     "fileDuration": 720,
+     "speechStart": 127,
+     "speechEnd": 632
+    },
+    "such": {
+     "fileDuration": 940,
+     "speechStart": 109,
+     "speechEnd": 733
+    },
+    "sun": {
+     "fileDuration": 720,
+     "speechStart": 130,
+     "speechEnd": 619
+    },
+    "tack": {
+     "fileDuration": 790,
+     "speechStart": 189,
+     "speechEnd": 591
+    },
+    "take": {
+     "fileDuration": 600,
+     "speechStart": 95,
+     "speechEnd": 505
+    },
+    "talk": {
+     "fileDuration": 790,
+     "speechStart": 183,
+     "speechEnd": 572
+    },
+    "talks": {
+     "fileDuration": 940,
+     "speechStart": 160,
+     "speechEnd": 716
+    },
+    "tall": {
+     "fileDuration": 840,
+     "speechStart": 169,
+     "speechEnd": 686
+    },
+    "tan": {
+     "fileDuration": 770,
+     "speechStart": 186,
+     "speechEnd": 639
+    },
+    "tap": {
+     "fileDuration": 790,
+     "speechStart": 198,
+     "speechEnd": 567
+    },
+    "tape": {
+     "fileDuration": 790,
+     "speechStart": 193,
+     "speechEnd": 557
+    },
+    "tea": {
+     "fileDuration": 790,
+     "speechStart": 186,
+     "speechEnd": 609
+    },
+    "teach": {
+     "fileDuration": 890,
+     "speechStart": 187,
+     "speechEnd": 678
+    },
+    "team": {
+     "fileDuration": 840,
+     "speechStart": 183,
+     "speechEnd": 663
+    },
+    "tear": {
+     "fileDuration": 840,
+     "speechStart": 185,
+     "speechEnd": 697
+    },
+    "ted": {
+     "fileDuration": 770,
+     "speechStart": 191,
+     "speechEnd": 577
+    },
+    "tell": {
+     "fileDuration": 740,
+     "speechStart": 192,
+     "speechEnd": 599
+    },
+    "ten": {
+     "fileDuration": 500,
+     "speechStart": 84,
+     "speechEnd": 404
+    },
+    "test": {
+     "fileDuration": 840,
+     "speechStart": 190,
+     "speechEnd": 662
+    },
+    "than": {
+     "fileDuration": 860,
+     "speechStart": 177,
+     "speechEnd": 682
+    },
+    "thank": {
+     "fileDuration": 770,
+     "speechStart": 66,
+     "speechEnd": 561
+    },
+    "thanks": {
+     "fileDuration": 860,
+     "speechStart": 130,
+     "speechEnd": 642
+    },
+    "that": {
+     "fileDuration": 620,
+     "speechStart": 82,
+     "speechEnd": 524
+    },
+    "the": {
+     "fileDuration": 700,
+     "speechStart": 179,
+     "speechEnd": 531
+    },
+    "them": {
+     "fileDuration": 480,
+     "speechStart": 64,
+     "speechEnd": 480
+    },
+    "then": {
+     "fileDuration": 460,
+     "speechStart": 69,
+     "speechEnd": 395
+    },
+    "these": {
+     "fileDuration": 980,
+     "speechStart": 175,
+     "speechEnd": 793
+    },
+    "thin": {
+     "fileDuration": 600,
+     "speechStart": 71,
+     "speechEnd": 509
+    },
+    "thing": {
+     "fileDuration": 720,
+     "speechStart": 105,
+     "speechEnd": 580
+    },
+    "things": {
+     "fileDuration": 840,
+     "speechStart": 68,
+     "speechEnd": 637
+    },
+    "think": {
+     "fileDuration": 700,
+     "speechStart": 58,
+     "speechEnd": 527
+    },
+    "this": {
+     "fileDuration": 700,
+     "speechStart": 81,
+     "speechEnd": 587
+    },
+    "those": {
+     "fileDuration": 980,
+     "speechStart": 166,
+     "speechEnd": 743
+    },
+    "thought": {
+     "fileDuration": 770,
+     "speechStart": 45,
+     "speechEnd": 547
+    },
+    "three": {
+     "fileDuration": 720,
+     "speechStart": 41,
+     "speechEnd": 591
+    },
+    "through": {
+     "fileDuration": 790,
+     "speechStart": 51,
+     "speechEnd": 654
+    },
+    "throw": {
+     "fileDuration": 720,
+     "speechStart": 102,
+     "speechEnd": 596
+    },
+    "tick": {
+     "fileDuration": 720,
+     "speechStart": 183,
+     "speechEnd": 501
+    },
+    "tie": {
+     "fileDuration": 790,
+     "speechStart": 183,
+     "speechEnd": 615
+    },
+    "tight": {
+     "fileDuration": 770,
+     "speechStart": 160,
+     "speechEnd": 563
+    },
+    "till": {
+     "fileDuration": 720,
+     "speechStart": 186,
+     "speechEnd": 585
+    },
+    "tin": {
+     "fileDuration": 790,
+     "speechStart": 190,
+     "speechEnd": 616
+    },
+    "tip": {
+     "fileDuration": 720,
+     "speechStart": 174,
+     "speechEnd": 520
+    },
+    "told": {
+     "fileDuration": 980,
+     "speechStart": 180,
+     "speechEnd": 773
+    },
+    "tone": {
+     "fileDuration": 910,
+     "speechStart": 113,
+     "speechEnd": 649
+    },
+    "too": {
+     "fileDuration": 740,
+     "speechStart": 181,
+     "speechEnd": 623
+    },
+    "took": {
+     "fileDuration": 720,
+     "speechStart": 185,
+     "speechEnd": 520
+    },
+    "top": {
+     "fileDuration": 600,
+     "speechStart": 94,
+     "speechEnd": 470
+    },
+    "touch": {
+     "fileDuration": 840,
+     "speechStart": 173,
+     "speechEnd": 620
+    },
+    "tough": {
+     "fileDuration": 600,
+     "speechStart": 160,
+     "speechEnd": 600
+    },
+    "town": {
+     "fileDuration": 820,
+     "speechStart": 180,
+     "speechEnd": 676
+    },
+    "track": {
+     "fileDuration": 2090,
+     "speechStart": 1118,
+     "speechEnd": 1572
+    },
+    "tree": {
+     "fileDuration": 770,
+     "speechStart": 190,
+     "speechEnd": 646
+    },
+    "trick": {
+     "fileDuration": 3190,
+     "speechStart": 997,
+     "speechEnd": 1420
+    },
+    "truck": {
+     "fileDuration": 1850,
+     "speechStart": 648,
+     "speechEnd": 1063
+    },
+    "true": {
+     "fileDuration": 720,
+     "speechStart": 152,
+     "speechEnd": 608
+    },
+    "try": {
+     "fileDuration": 890,
+     "speechStart": 164,
+     "speechEnd": 695
+    },
+    "tub": {
+     "fileDuration": 740,
+     "speechStart": 198,
+     "speechEnd": 553
+    },
+    "tube": {
+     "fileDuration": 720,
+     "speechStart": 177,
+     "speechEnd": 605
+    },
+    "tug": {
+     "fileDuration": 770,
+     "speechStart": 183,
+     "speechEnd": 554
+    },
+    "tune": {
+     "fileDuration": 890,
+     "speechStart": 115,
+     "speechEnd": 628
+    },
+    "turn": {
+     "fileDuration": 840,
+     "speechStart": 187,
+     "speechEnd": 690
+    },
+    "two": {
+     "fileDuration": 740,
+     "speechStart": 194,
+     "speechEnd": 512
+    },
+    "um": {
+     "fileDuration": 790,
+     "speechStart": 194,
+     "speechEnd": 585
+    },
+    "up": {
+     "fileDuration": 530,
+     "speechStart": 100,
+     "speechEnd": 430
+    },
+    "us": {
+     "fileDuration": 860,
+     "speechStart": 198,
+     "speechEnd": 649
+    },
+    "use": {
+     "fileDuration": 860,
+     "speechStart": 130,
+     "speechEnd": 653
+    },
+    "van": {
+     "fileDuration": 860,
+     "speechStart": 185,
+     "speechEnd": 759
+    },
+    "wade": {
+     "fileDuration": 910,
+     "speechStart": 147,
+     "speechEnd": 637
+    },
+    "wait": {
+     "fileDuration": 790,
+     "speechStart": 192,
+     "speechEnd": 592
+    },
+    "wake": {
+     "fileDuration": 940,
+     "speechStart": 169,
+     "speechEnd": 639
+    },
+    "walk": {
+     "fileDuration": 790,
+     "speechStart": 174,
+     "speechEnd": 575
+    },
+    "wall": {
+     "fileDuration": 840,
+     "speechStart": 173,
+     "speechEnd": 686
+    },
+    "want": {
+     "fileDuration": 790,
+     "speechStart": 144,
+     "speechEnd": 580
+    },
+    "wants": {
+     "fileDuration": 980,
+     "speechStart": 140,
+     "speechEnd": 764
+    },
+    "was": {
+     "fileDuration": 820,
+     "speechStart": 168,
+     "speechEnd": 602
+    },
+    "watch": {
+     "fileDuration": 840,
+     "speechStart": 184,
+     "speechEnd": 639
+    },
+    "way": {
+     "fileDuration": 790,
+     "speechStart": 172,
+     "speechEnd": 653
+    },
+    "ways": {
+     "fileDuration": 940,
+     "speechStart": 146,
+     "speechEnd": 701
+    },
+    "we": {
+     "fileDuration": 720,
+     "speechStart": 174,
+     "speechEnd": 615
+    },
+    "wear": {
+     "fileDuration": 790,
+     "speechStart": 154,
+     "speechEnd": 621
+    },
+    "wed": {
+     "fileDuration": 820,
+     "speechStart": 190,
+     "speechEnd": 638
+    },
+    "week": {
+     "fileDuration": 770,
+     "speechStart": 168,
+     "speechEnd": 609
+    },
+    "well": {
+     "fileDuration": 740,
+     "speechStart": 175,
+     "speechEnd": 539
+    },
+    "went": {
+     "fileDuration": 790,
+     "speechStart": 186,
+     "speechEnd": 602
+    },
+    "west": {
+     "fileDuration": 840,
+     "speechStart": 149,
+     "speechEnd": 662
+    },
+    "wet": {
+     "fileDuration": 770,
+     "speechStart": 175,
+     "speechEnd": 553
+    },
+    "wheel": {
+     "fileDuration": 790,
+     "speechStart": 173,
+     "speechEnd": 629
+    },
+    "when": {
+     "fileDuration": 700,
+     "speechStart": 170,
+     "speechEnd": 602
+    },
+    "which": {
+     "fileDuration": 790,
+     "speechStart": 158,
+     "speechEnd": 581
+    },
+    "while": {
+     "fileDuration": 790,
+     "speechStart": 171,
+     "speechEnd": 619
+    },
+    "white": {
+     "fileDuration": 720,
+     "speechStart": 173,
+     "speechEnd": 547
+    },
+    "who": {
+     "fileDuration": 620,
+     "speechStart": 124,
+     "speechEnd": 429
+    },
+    "why": {
+     "fileDuration": 860,
+     "speechStart": 178,
+     "speechEnd": 685
+    },
+    "wick": {
+     "fileDuration": 790,
+     "speechStart": 183,
+     "speechEnd": 574
+    },
+    "wide": {
+     "fileDuration": 1150,
+     "speechStart": 157,
+     "speechEnd": 764
+    },
+    "wife": {
+     "fileDuration": 790,
+     "speechStart": 190,
+     "speechEnd": 634
+    },
+    "wig": {
+     "fileDuration": 790,
+     "speechStart": 165,
+     "speechEnd": 634
+    },
+    "wild": {
+     "fileDuration": 980,
+     "speechStart": 162,
+     "speechEnd": 776
+    },
+    "win": {
+     "fileDuration": 410,
+     "speechStart": 67,
+     "speechEnd": 324
+    },
+    "wind": {
+     "fileDuration": 890,
+     "speechStart": 185,
+     "speechEnd": 716
+    },
+    "wine": {
+     "fileDuration": 890,
+     "speechStart": 181,
+     "speechEnd": 776
+    },
+    "wing": {
+     "fileDuration": 740,
+     "speechStart": 172,
+     "speechEnd": 597
+    },
+    "wish": {
+     "fileDuration": 1270,
+     "speechStart": 269,
+     "speechEnd": 739
+    },
+    "witch": {
+     "fileDuration": 890,
+     "speechStart": 187,
+     "speechEnd": 683
+    },
+    "with": {
+     "fileDuration": 910,
+     "speechStart": 125,
+     "speechEnd": 588
+    },
+    "word": {
+     "fileDuration": 770,
+     "speechStart": 168,
+     "speechEnd": 591
+    },
+    "wore": {
+     "fileDuration": 790,
+     "speechStart": 176,
+     "speechEnd": 672
+    },
+    "work": {
+     "fileDuration": 790,
+     "speechStart": 163,
+     "speechEnd": 566
+    },
+    "world": {
+     "fileDuration": 890,
+     "speechStart": 172,
+     "speechEnd": 700
+    },
+    "worth": {
+     "fileDuration": 600,
+     "speechStart": 169,
+     "speechEnd": 600
+    },
+    "would": {
+     "fileDuration": 1030,
+     "speechStart": 120,
+     "speechEnd": 479
+    },
+    "wow": {
+     "fileDuration": 840,
+     "speechStart": 183,
+     "speechEnd": 684
+    },
+    "write": {
+     "fileDuration": 840,
+     "speechStart": 180,
+     "speechEnd": 666
+    },
+    "wrong": {
+     "fileDuration": 790,
+     "speechStart": 141,
+     "speechEnd": 679
+    },
+    "wrote": {
+     "fileDuration": 840,
+     "speechStart": 164,
+     "speechEnd": 635
+    },
+    "year": {
+     "fileDuration": 650,
+     "speechStart": 131,
+     "speechEnd": 566
+    },
+    "years": {
+     "fileDuration": 980,
+     "speechStart": 181,
+     "speechEnd": 778
+    },
+    "yep": {
+     "fileDuration": 770,
+     "speechStart": 146,
+     "speechEnd": 524
+    },
+    "yes": {
+     "fileDuration": 940,
+     "speechStart": 125,
+     "speechEnd": 748
+    },
+    "yet": {
+     "fileDuration": 790,
+     "speechStart": 162,
+     "speechEnd": 595
+    },
+    "yo": {
+     "fileDuration": 670,
+     "speechStart": 174,
+     "speechEnd": 473
+    },
+    "you": {
+     "fileDuration": 670,
+     "speechStart": 189,
+     "speechEnd": 446
+    },
+    "young": {
+     "fileDuration": 670,
+     "speechStart": 156,
+     "speechEnd": 585
+    },
+    "zap": {
+     "fileDuration": 720,
+     "speechStart": 174,
+     "speechEnd": 501
+    },
+    "zip": {
+     "fileDuration": 720,
+     "speechStart": 118,
+     "speechEnd": 505
+    },
+    "zone": {
+     "fileDuration": 840,
+     "speechStart": 114,
+     "speechEnd": 652
+    },
+    "zoo": {
+     "fileDuration": 790,
+     "speechStart": 136,
+     "speechEnd": 618
+    }
+   },
+   "arpa": [
+    "AA",
+    "AE",
+    "AH",
+    "AO",
+    "AW",
+    "AY",
+    "B",
+    "CH",
+    "D",
+    "DH",
+    "EH",
+    "ER",
+    "EY",
+    "F",
+    "G",
+    "HH",
+    "IH",
+    "IY",
+    "JH",
+    "K",
+    "K_S",
+    "K_W",
+    "L",
+    "M",
+    "N",
+    "NG",
+    "OW",
+    "OY",
+    "P",
+    "R",
+    "S",
+    "SH",
+    "T",
+    "TH",
+    "UH",
+    "UW",
+    "V",
+    "W",
+    "Y",
+    "Z",
+    "ZH"
+   ],
+   "phonemes": [
+    "cons_b",
+    "cons_d",
+    "cons_f",
+    "cons_f_long",
+    "cons_f_mid",
+    "cons_g",
+    "cons_h",
+    "cons_j",
+    "cons_k",
+    "cons_l",
+    "cons_m",
+    "cons_m_long",
+    "cons_m_mid",
+    "cons_n",
+    "cons_n_long",
+    "cons_n_mid",
+    "cons_p",
+    "cons_r",
+    "cons_s",
+    "cons_s_long",
+    "cons_s_mid",
+    "cons_t",
+    "cons_v",
+    "cons_v_long",
+    "cons_v_mid",
+    "cons_w",
+    "cons_y",
+    "cons_z",
+    "cons_z_long",
+    "cons_z_mid",
+    "digraph_ch",
+    "digraph_ng",
+    "digraph_ng_mid",
+    "digraph_sh",
+    "digraph_sh_long",
+    "digraph_sh_mid",
+    "digraph_th_unvoiced",
+    "digraph_th_unvoiced_long",
+    "digraph_th_unvoiced_mid",
+    "digraph_th_voiced",
+    "digraph_th_voiced_long",
+    "digraph_zh",
+    "digraph_zh_long",
+    "diphthong_ow",
+    "diphthong_oy",
+    "r-control_ar",
+    "r-control_er",
+    "r-control_or",
+    "vowel_aw",
+    "vowel_long_a",
+    "vowel_long_e",
+    "vowel_long_i",
+    "vowel_long_o",
+    "vowel_long_u",
+    "vowel_oo_short",
+    "vowel_schwa",
+    "vowel_short_a",
+    "vowel_short_e",
+    "vowel_short_i",
+    "vowel_short_o",
+    "vowel_short_u"
+   ]
+  }
+ }
+}
