@@ -1,8 +1,8 @@
 # Recording
 
 How the audio here is made: record a session, check its levels, clean it,
-split it into one file per word, normalize, listen, then copy into `words/`,
-`arpa/` or `phonemes/`.
+split it into one file per word, normalize, listen, then copy into the
+speaker's `voices/<v>/words/`, `arpa/` or `phonemes/`.
 
 You need ffmpeg-capable Node (`npm install` here pulls `tsx` and a static
 `ffmpeg`), Audacity, and a word list.
@@ -29,7 +29,7 @@ Older sessions sit at the top level as `<MM-DD>-session/` (also gitignored).
   `content/phoneticAnalytics` → `yarn gen:priorities` writes
   `outputs-v2/words-to-record.txt` (one word per line, in priority order); see
   that repo's `docs/word-recording-prioritization.md`. Record words not already
-  in `words/`.
+  in that speaker's `voices/<v>/words/`.
 - **Phonemes:** `lists/arpabet.txt` (one ARPAbet symbol per line), or
   `lists/arpabet-annotated.txt`, which adds cue words to read from
   (`AE    cat, bat`). The split step names files by the first token on each line,
@@ -198,7 +198,7 @@ check onsets and offsets sound clean.
 ### 7. Install and release
 
 ```bash
-tools/install-normalized.sh $S/04-normalized words    # or arpa / phonemes
+tools/install-normalized.sh $S/04-normalized r words    # voice c|r; or arpa / phonemes
 ```
 
 Copies each file into place without the `.normalized` suffix and says which

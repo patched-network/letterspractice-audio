@@ -1,13 +1,23 @@
 # LettersPractice audio
 
 The recorded audio for [LettersPractice](https://github.com/patched-network/letterspractice):
-every word the app speaks, plus isolated phonemes. One speaker so far.
+every word the app speaks, plus isolated phonemes, in two voices.
 
-| Path | What | Used as |
-|---|---|---|
-| `words/<word>.mp3` | whole words | `/audio/words/<word>.mp3` |
-| `phonemes/<name>.mp3` | isolated sounds, by teaching name (`cons_b`, …) | `/audio/phonemes/…` |
-| `arpa/<ARPAbet>.mp3` | isolated sounds, by ARPAbet symbol (`SH`, `AE`, …) | `/audio/arpa/…` |
+| Voice | Speaker |
+|---|---|
+| `voices/c/` | Colin |
+| `voices/r/` | Rebecca |
+
+Each voice has the same layout. A voice need not have every file: the app
+falls back to another voice for anything missing.
+
+| Path | What |
+|---|---|
+| `voices/<v>/words/<word>.mp3` | whole words |
+| `voices/<v>/arpa/<ARPAbet>.mp3` | isolated sounds, by ARPAbet symbol (`SH`, `AE`, …) |
+| `voices/<v>/phonemes/<name>.mp3` | isolated sounds, by teaching name (`cons_b`, …) (Colin only; unused by the app) |
+
+Up to `v1` there was one voice, at the top level (`words/`, `arpa/`, `phonemes/`).
 
 ## Using it
 
@@ -16,9 +26,9 @@ pinned in its `audio.json` into `public/audio/`. To update the app to a new
 version here: tag it, then bump `ref` and `commit` in the app's `audio.json`.
 
 Versions are git tags (`v1`, `v2`, …). Adding words or re-recording is an
-ordinary commit; tag when the app should pick it up. A second voice would go
-under its own top-level directory (e.g. `voices/<name>/words/…`), with app
-support to choose between them.
+ordinary commit; tag when the app should pick it up. From `v2` on, the app
+needs voice support (it picks a voice per card); `v1`-pinned builds keep
+working because the pin is a tag plus a commit hash.
 
 ## Recording
 
@@ -28,7 +38,7 @@ session into words, loudness normalization, a QA player), are in
 
 ## License
 
-Recordings © 2025–2026 Colin Kennedy, licensed under
+Recordings © 2025–2026 Colin Kennedy and Rebecca Kennedy, licensed under
 [Creative Commons Attribution-NonCommercial 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
 (full text: `LICENSE`). You may use, share and adapt them for non-commercial
 purposes, with attribution. For commercial use, ask.
