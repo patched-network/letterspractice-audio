@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recorder</title>
+<style>
+  :root {
+    --bg: #15171a; --surface: #1f2226; --line: #2e3238; --text: #e8e6e3; --muted: #8a8f98;
+    --accent: #6cb6ff; --good: #5cc98a; --warn: #e8b34a; --bad: #ef6f6c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 15px/1.4 system-ui, sans-serif; }
+  body { display: grid; grid-template-rows: auto 1fr auto; }
+  header { display: flex; gap: 18px; align-items: center; padding: 10px 16px;
+    border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header .stat { color: var(--muted); }
+  header .stat b { color: var(--text); font-weight: 600; }
+  button { background: var(--surface); color: var(--text); border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  button.primary { background: var(--accent); color: #0b1220; border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: .4; cursor: default; }
+  #meter { position: relative; width: 220px; height: 14px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+  #meter .zone { position: absolute; top: 0; bottom: 0; background: rgba(92,201,138,.18); }
+  #meter .bar { position: absolute; left: 0; top: 0; bottom: 0; background: var(--good); width: 0; }
+  #meter .hold { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--text); }
+  #meterTxt { font-variant-numeric: tabular-nums; min-width: 9ch; }
+  main { display: grid; grid-template-columns: 1fr 320px; min-height: 0; }
+  #stage { display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; gap: 10px; min-height: 0; }
+  #section { color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+  #word { font-size: clamp(64px, 12vw, 160px); font-weight: 600; line-height: 1.05; text-align: center; }
+  #cue { font-size: 26px; color: var(--muted); min-height: 1.4em; text-align: center; }
+  #banner { font-size: 22px; color: var(--warn); min-height: 1.4em; }
+  #upcoming { display: flex; gap: 28px; margin-top: 18px; color: var(--muted); font-size: 28px; }
+  #upcoming span:first-child { color: var(--text); opacity: .8; }
+  body.paused #word, body.idle #word { opacity: .35; }
+  aside { border-left: 1px solid var(--line); overflow-y: auto; padding: 8px 0; }
+  aside h4 { margin: 12px 14px 4px; font-size: 12px; color: var(--muted); text-transform: uppercase;
+    letter-spacing: .06em; font-weight: 600; }
+  aside .it { display: flex; gap: 8px; padding: 2px 14px; cursor: pointer; align-items: baseline; }
+  aside .it:hover { background: var(--surface); }
+  aside .it .n { color: var(--muted); font-size: 11px; width: 3.2em; text-align: right;
+    font-variant-numeric: tabular-nums; }
+  aside .it .c { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  aside .it.done { color: var(--muted); }
+  aside .it.done .w::after { content: " ✓"; color: var(--good); }
+  aside .it.skip .w::after { content: " ⚑"; color: var(--warn); }
+  aside .it.cur { background: rgba(108,182,255,.18); color: var(--text); }
+  aside .stop { margin: 2px 14px; border-top: 2px dashed var(--warn); color: var(--warn); font-size: 11px; padding-top: 1px; }
+  footer { border-top: 1px solid var(--line); padding: 8px 16px; color: var(--muted); font-size: 13px; }
+  kbd { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px;
+    font: 12px ui-monospace, monospace; color: var(--text); }
+</style>
+</head>
+<body class="idle">
+<header>
+  <strong id="session">…</strong>
+  <span class="stat">take <b id="takeId">–</b></span>
+  <span class="stat"><b id="elapsed">0:00</b></span>
+  <span class="stat">done <b id="doneCount">0</b>/<b id="total">0</b></span>
+  <span class="stat">this take <b id="takeCount">0</b></span>
+  <span class="stat">flagged <b id="flagCount">0</b></span>
+  <div id="meter"><div class="zone"></div><div class="bar"></div><div class="hold"></div></div>
+  <span id="meterTxt" class="stat">– dBFS</span>
+  <span style="flex:1"></span>
+  <button id="micBtn">Open mic</button>
+  <button id="startBtn" class="primary" disabled>Start take</button>
+  <button id="stopBtn" disabled>Stop (Esc)</button>
+</header>
+<main>
+  <div id="stage">
+    <div id="section"></div>
+    <div id="banner">Open the mic, check the level, then start a take.</div>
+    <div id="word"></div>
+    <div id="cue"></div>
+    <div id="upcoming"></div>
+  </div>
+  <aside id="list"></aside>
+</main>
+<footer>
+  <kbd>Space</kbd> keep &amp; next ·
+  <kbd>R</kbd> redo this one ·
+  <kbd>←</kbd> back (previous was bad) ·
+  <kbd>S</kbd> skip &amp; flag ·
+  <kbd>P</kbd> pause ·
+  <kbd>Esc</kbd> stop take ·
+  click a word to jump there.
+  Press after the word has finished; the split trims the silence.
+</footer>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const FLUSH_MS = 2000;
+const ROOM_TONE_S = 5;
+// Peak target, as in validate-recording: -12 to -3 dBFS
+const TARGET = [-12, -3];
+const METER_FLOOR = -60;
+
+let items = [];          // {i, name, cue, section}
+let done = new Map();    // name -> kept count (all takes)
+let flagged = new Set(); // names skipped in any take, not since kept
+let lastStop = null;     // index the previous take stopped at
+let cur = 0;
+let mark = 0;            // sample index where the current item's window began
+let take = null;         // {id, segments, sampleRate, roomTone, startedAt}
+let state = 'idle';      // idle | tone | rec | paused
+let samples = 0;         // samples captured in this take
+let pending = [];        // Float32Array blocks awaiting flush
+let chain = Promise.resolve();
+let ctx, src, node, stream, flushTimer, clockTimer;
+let peakHold = -Infinity, peakHoldAt = 0;
+
+// ---------- list ----------
+function parseList(text) {
+  const out = [];
+  let section = '';
+  for (const raw of text.split('\n')) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith('#')) { section = line.replace(/^#+\s*/, ''); continue; }
+    const m = line.match(/^(\S+)\s*(.*)$/);
+    out.push({ i: out.length, name: m[1], cue: m[2], section });
+  }
+  return out;
+}
+
+function renderList() {
+  const el = $('list');
+  el.innerHTML = '';
+  let section = null;
+  for (const it of items) {
+    if (it.section !== section) {
+      section = it.section;
+      const h = document.createElement('h4');
+      h.textContent = section || '—';
+      el.appendChild(h);
+    }
+    const d = document.createElement('div');
+    d.className = 'it';
+    d.dataset.i = it.i;
+    d.innerHTML = `<span class="n">${it.i + 1}</span><span class="w"></span><span class="c"></span>`;
+    d.querySelector('.w').textContent = it.name;
+    d.querySelector('.c').textContent = it.cue;
+    d.onclick = () => jump(it.i);
+    el.appendChild(d);
+    if (lastStop === it.i) {
+      const s = document.createElement('div');
+      s.className = 'stop';
+      s.textContent = 'last take stopped here';
+      el.appendChild(s);
+    }
+  }
+}
+
+function refresh() {
+  for (const d of $('list').querySelectorAll('.it')) {
+    const it = items[+d.dataset.i];
+    d.classList.toggle('done', (done.get(it.name) ?? 0) > 0);
+    d.classList.toggle('skip', flagged.has(it.name));
+    d.classList.toggle('cur', it.i === cur);
+  }
+  const it = items[cur];
+  $('section').textContent = it ? it.section : '';
+  $('word').textContent = it ? it.name : 'end of list';
+  $('cue').textContent = it ? it.cue : '';
+  const next = [];
+  for (let j = cur + 1; j < items.length && next.length < 4; j++) {
+    if (!(done.get(items[j].name) > 0)) next.push(items[j].name);
+  }
+  $('upcoming').innerHTML = next.map((w) => `<span>${w.replace(/[<&]/g, '')}</span>`).join('');
+  $('doneCount').textContent = items.filter((x) => done.get(x.name) > 0).length;
+  $('total').textContent = items.length;
+  $('takeCount').textContent = take ? take.segments.filter((s) => s.status === 'ok').length : 0;
+  $('flagCount').textContent = flagged.size;
+  const curEl = $('list').querySelector('.it.cur');
+  if (curEl) curEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+
+function nextOpen(from) {
+  for (let j = from; j < items.length; j++) if (!(done.get(items[j].name) > 0)) return j;
+  return items.length;
+}
+
+// ---------- audio ----------
+const WORKLET = `
+class Tap extends AudioWorkletProcessor {
+  process(inputs) {
+    const ch = inputs[0] && inputs[0][0];
+    if (ch) this.port.postMessage(ch.slice(0));
+    return true;
+  }
+}
+registerProcessor('tap', Tap);`;
+
+async function openMic() {
+  stream = await navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 },
+  });
+  ctx = new AudioContext();
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET], { type: 'text/javascript' })));
+  src = ctx.createMediaStreamSource(stream);
+  node = new AudioWorkletNode(ctx, 'tap');
+  node.port.onmessage = (e) => onBlock(e.data);
+  src.connect(node);
+  const track = stream.getAudioTracks()[0];
+  const s = track.getSettings();
+  console.log('mic settings', s);
+  if (s.echoCancellation || s.noiseSuppression || s.autoGainControl) {
+    $('banner').textContent = 'Warning: the browser kept some voice processing on: ' +
+      ['echoCancellation', 'noiseSuppression', 'autoGainControl'].filter((k) => s[k]).join(', ');
+  } else {
+    $('banner').textContent = `Mic open (${track.label || 'default'}, ${ctx.sampleRate} Hz). Peaks should land in the green zone.`;
+  }
+  $('micBtn').disabled = true;
+  $('startBtn').disabled = false;
+}
+
+function onBlock(f32) {
+  let peak = 0;
+  for (let k = 0; k < f32.length; k++) { const a = Math.abs(f32[k]); if (a > peak) peak = a; }
+  meter(peak);
+  if (state === 'idle') return;
+  pending.push(f32);
+  samples += f32.length;
+}
+
+let meterPeak = 0, meterAt = 0;
+function meter(peak) {
+  const now = performance.now();
+  meterPeak = Math.max(meterPeak * Math.pow(0.5, (now - meterAt) / 120), peak);
+  meterAt = now;
+  const db = 20 * Math.log10(meterPeak || 1e-9);
+  if (db > peakHold || now - peakHoldAt > 2000) { peakHold = db; peakHoldAt = now; }
+  const pct = (d) => Math.max(0, Math.min(100, ((d - METER_FLOOR) / -METER_FLOOR) * 100));
+  const bar = document.querySelector('#meter .bar');
+  bar.style.width = pct(db) + '%';
+  bar.style.background = db > -1 ? 'var(--bad)' : db > TARGET[1] ? 'var(--warn)' : 'var(--good)';
+  document.querySelector('#meter .hold').style.left = pct(peakHold) + '%';
+  $('meterTxt').textContent = (isFinite(peakHold) ? peakHold.toFixed(1) : '–') + ' dBFS';
+}
+
+function flush() {
+  if (!take || !pending.length) return chain;
+  const n = pending.reduce((a, b) => a + b.length, 0);
+  const out = new Int16Array(n);
+  let o = 0;
+  for (const b of pending) for (let k = 0; k < b.length; k++) {
+    const v = Math.max(-1, Math.min(1, b[k]));
+    out[o++] = v < 0 ? v * 0x8000 : v * 0x7fff;
+  }
+  pending = [];
+  const id = take.id;
+  chain = chain.then(() => post(`/api/pcm?take=${id}`, out.buffer));
+  return chain;
+}
+
+function saveMarkers() {
+  if (!take) return chain;
+  const snapshot = JSON.stringify({
+    take: take.id, list: listPath, sampleRate: take.sampleRate, startedAt: take.startedAt,
+    roomTone: take.roomTone, stoppedAt: cur, segments: take.segments,
+  });
+  const id = take.id;
+  chain = chain.then(() => post(`/api/markers?take=${id}`, snapshot));
+  return chain;
+}
+
+async function post(url, data) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const r = await fetch(url, { method: 'POST', body: data });
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    } catch (e) {
+      $('banner').textContent = `Save failed (${e}), retrying… keep going, audio is buffered.`;
+      await new Promise((res) => setTimeout(res, Math.min(5000, 500 * 2 ** attempt)));
+    }
+  }
+}
+
+// ---------- take ----------
+let listPath = '';
+
+async function startTake() {
+  const { take: id } = await post('/api/take', '');
+  take = { id, segments: [], sampleRate: ctx.sampleRate, startedAt: new Date().toISOString(), roomTone: null };
+  samples = 0; pending = [];
+  $('takeId').textContent = id;
+  $('startBtn').disabled = true; $('stopBtn').disabled = false;
+  document.body.className = 'tone';
+  state = 'tone';
+  flushTimer = setInterval(flush, FLUSH_MS);
+  const t0 = performance.now();
+  clockTimer = setInterval(() => {
+    const s = Math.floor(samples / take.sampleRate);
+    $('elapsed').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }, 500);
+  for (let s = ROOM_TONE_S; s > 0; s--) {
+    $('banner').textContent = `Room tone: stay quiet… ${s}`;
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  take.roomTone = [0, samples];
+  $('banner').textContent = '';
+  state = 'rec';
+  document.body.className = '';
+  mark = samples;
+  saveMarkers();
+  refresh();
+}
+
+async function stopTake() {
+  if (!take) return;
+  state = 'idle';
+  document.body.className = 'idle';
+  clearInterval(flushTimer); clearInterval(clockTimer);
+  flush();
+  await saveMarkers();
+  await post(`/api/finish?take=${take.id}`, '');
+  const kept = take.segments.filter((s) => s.status === 'ok').length;
+  $('banner').textContent = `${take.id} saved: ${kept} kept, stopped at #${cur + 1} (${items[cur]?.name ?? 'end'}). Start another take to carry on.`;
+  lastStop = cur;
+  take = null;
+  $('takeId').textContent = '–';
+  $('startBtn').disabled = false; $('stopBtn').disabled = true;
+  renderList(); refresh();
+}
+
+function seg(status) {
+  const it = items[cur];
+  take.segments.push({ i: it.i, name: it.name, start: mark, end: samples, status });
+  mark = samples;
+}
+
+function keep() {
+  if (cur >= items.length) return;
+  const name = items[cur].name;
+  seg('ok');
+  done.set(name, (done.get(name) ?? 0) + 1);
+  flagged.delete(name);
+  cur = nextOpen(cur + 1);
+}
+
+function redo() { if (cur < items.length) seg('redo'); }
+
+function skip() {
+  if (cur >= items.length) return;
+  seg('skip');
+  flagged.add(items[cur].name);
+  cur = nextOpen(cur + 1);
+}
+
+function back() {
+  // The last kept item was bad: void it and record it again.
+  for (let k = take.segments.length - 1; k >= 0; k--) {
+    const s = take.segments[k];
+    if (s.status === 'ok') {
+      s.status = 'redo';
+      done.set(s.name, Math.max(0, (done.get(s.name) ?? 1) - 1));
+      cur = s.i;
+      break;
+    }
+  }
+  mark = samples;
+}
+
+function jump(i) {
+  cur = i;
+  if (state === 'rec') mark = samples;
+  refresh();
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'Escape') { e.preventDefault(); stopTake(); return; }
+  if (state === 'paused' && e.key.toLowerCase() === 'p') {
+    state = 'rec'; document.body.className = ''; mark = samples; $('banner').textContent = ''; return;
+  }
+  if (state !== 'rec') return;
+  const k = e.key.toLowerCase();
+  if (k === ' ' || k === 'enter' || k === 'arrowdown') keep();
+  else if (k === 'r' || k === 'backspace') redo();
+  else if (k === 's') skip();
+  else if (k === 'arrowleft' || k === 'arrowup') back();
+  else if (k === 'p') { state = 'paused'; document.body.className = 'paused'; $('banner').textContent = 'Paused (P to resume)'; }
+  else return;
+  e.preventDefault();
+  saveMarkers();
+  refresh();
+});
+
+window.addEventListener('beforeunload', (e) => { if (take) { e.preventDefault(); e.returnValue = ''; } });
+
+$('micBtn').onclick = () => openMic().catch((e) => { $('banner').textContent = 'Mic failed: ' + e; });
+$('startBtn').onclick = startTake;
+$('stopBtn').onclick = stopTake;
+
+// ---------- boot ----------
+(async () => {
+  const cfg = await (await fetch('/api/config')).json();
+  $('session').textContent = cfg.session;
+  listPath = cfg.listPath;
+  items = parseList(cfg.list);
+  for (const t of cfg.takes) {
+    for (const s of t.segments ?? []) {
+      if (s.status === 'ok') { done.set(s.name, (done.get(s.name) ?? 0) + 1); flagged.delete(s.name); }
+      if (s.status === 'skip' && !(done.get(s.name) > 0)) flagged.add(s.name);
+    }
+    if (typeof t.stoppedAt === 'number') lastStop = t.stoppedAt;
+  }
+  cur = nextOpen(lastStop ?? 0);
+  if (cur >= items.length) cur = nextOpen(0);
+  renderList();
+  refresh();
+})();
+</script>
+</body>
+</html>

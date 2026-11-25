@@ -42,6 +42,35 @@ mkdir -p sessions/batches
 split -l 50 -d --additional-suffix=.txt <path-to>/words-to-record.txt sessions/batches/batch-
 ```
 
+## Recorder (prompter + marked split)
+
+An alternative to steps 1–3 below. The browser records, shows the list one
+item at a time, and drops a marker on each keypress, so splitting never has to
+match a silence count.
+
+```bash
+npm run record -- <session> <list-file>        # http://127.0.0.1:7771/
+npm run split-marked -- sessions/<session>     # -> 03-split/{words,arpa}/, leftover.txt
+npm run normalize -- sessions/<session>/03-split/words -o sessions/<session>/04-normalized/words
+```
+
+- Open mic → check that peaks sit in the green zone (-12 to -3 dBFS) → Start take.
+  Each take begins with 5 s of room tone.
+- Keys: `Space` keep & next, `R` redo this one, `←` back (the previous one was
+  bad), `S` skip & flag, `P` pause, `Esc` stop. Click any item to jump to it.
+  Press after the word has finished. The split trims silence.
+- Audio is saved to `01-raw/take-NN.pcm` every 2 s. Markers are saved on every key.
+  A crash loses seconds. Reloading the page resumes after the last stop.
+- Lists: one item per line, first token = file name, the rest is a cue shown
+  under it. `# heading` lines are sections. ALL-CAPS names are split into `arpa/`.
+- `split-marked` applies the 80 Hz highpass at the cut, and when an item was
+  kept more than once, the last take wins. It writes `leftover.txt` (what's
+  still unrecorded, ready to use as the next list) and `split-report.txt`
+  (no speech, suspiciously long, or cut at the key: listen to these).
+- The browser's echo cancellation, noise suppression and AGC are requested off.
+  The page warns if the browser kept any on. Run `npm run validate` on a take's
+  `.wav` the first time you use a new browser or mic.
+
 ## Workflow
 
 Commands run from this repo's root. `S=sessions/<name>` below.

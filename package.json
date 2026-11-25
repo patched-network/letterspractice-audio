@@ -5,7 +5,9 @@
   "scripts": {
     "validate": "tsx tools/validate-recording.ts",
     "split": "tsx tools/split-words.ts",
-    "normalize": "tsx tools/normalize-local.ts"
+    "normalize": "tsx tools/normalize-local.ts",
+    "record": "tsx tools/recorder/server.ts",
+    "split-marked": "tsx tools/split-marked.ts"
   },
   "devDependencies": {
     "ffmpeg-static": "^5.2.0",
