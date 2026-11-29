@@ -42,6 +42,49 @@ mkdir -p sessions/batches
 split -l 50 -d --additional-suffix=.txt <path-to>/words-to-record.txt sessions/batches/batch-
 ```
 
+## Mic setup (Blue Yeti)
+
+The Yeti is a side-address mic: **speak into the front (the logo side, with the
+mute button and headphone dial), not the top.** Controls on the back: pattern
+selector and gain knob.
+
+- **Pattern: cardioid** (the heart-shaped icon). It picks up the front and rejects
+  the back, so the keyboard, laptop and anything noisy go *behind* the mic.
+- **Distance:** about 10–20 cm (a hand-span), a little off to one side of the
+  capsule so P/B/T bursts don't hit it head-on. Use a pop filter if you have one.
+  Closer gives more bass (proximity effect); keep the distance the same all
+  session, since it changes the voice's tone, not just its level.
+- **Gain:** set it with the knob on the back, aiming for peaks of -12 to -3 dBFS on
+  the recorder's meter at your normal speaking volume. Start around one-third and
+  adjust. Leave the computer's input level at 100% (`wpctl status` lists sources;
+  `wpctl set-volume <id> 1.0`) so the knob is the only gain. Check the Yeti's own
+  capture level isn't turned down in `alsamixer` (F6 to pick the card, F4 for capture).
+- **Mute LED:** solid red is live; flashing red is muted. The front dial is
+  headphone volume only. It does not change what's recorded.
+- **Headphones** in the Yeti's jack hear the mic with no delay: the quickest way
+  to catch hum, rustle or plosives before you record a whole take.
+- **Desk noise travels up the stand.** Key presses and taps on the desk reach the
+  capsule through the stand more than through the air. Put a folded towel or foam
+  under the stand, or use a boom arm, and keep the keyboard off the stand's surface.
+- **Room:** heat pump, fans and anything humming off (the 11-25 test take was
+  unusable with the heat pump running: floor -48 dB, against -69 dB with it off).
+  Soft surfaces around the mic help. Then do the noise-floor probe (§2) on
+  the first take.
+- **Format:** the Yeti records 48 kHz / 16-bit, which is what the recorder saves.
+
+The setup used for the 05-15 reference session ("blanket fort"):
+<!-- TODO(colin): describe it: what surrounds the mic, distance, gain knob position. -->
+
+Before each session:
+
+1. Yeti plugged in. The recorder's dropdown picks it, and the line under the
+   header names it with no "voice processing on" warning.
+2. Cardioid, LED solid red, gain where it was last time.
+3. Noisy appliances off. Headphones on for a few seconds to listen to the room.
+4. Say a few test words: peaks in the meter's green zone.
+5. After the first take, run the noise-floor probe (§2), then split and listen
+   to a few cuts on the review page before recording the rest.
+
 ## Recorder (prompter + marked split)
 
 An alternative to steps 1–3 below. The browser records, shows the list one

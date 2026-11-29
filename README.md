@@ -11,6 +11,9 @@ every word the app speaks, plus isolated phonemes, in two voices.
 Each voice has the same layout. A voice need not have every file: the app
 falls back to another voice for anything missing.
 
+Rebecca's `arpa/` takes are provisional (several are due for re-recording), and
+the app doesn't play them yet; her words play in its spelling cards only.
+
 | Path | What |
 |---|---|
 | `voices/<v>/words/<word>.mp3` | whole words |
